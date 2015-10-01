@@ -717,7 +717,7 @@ auto_add_modules()
 		case "$arg" in
 		base)
 			modules="$modules btrfs ext2 ext3 ext4 f2fs"
-			modules="$modules isofs jfs reiserfs udf xfs"
+			modules="$modules isofs jfs reiserfs squashfs udf xfs"
 			modules="$modules nfs nfsv2 nfsv3 nfsv4"
 			modules="$modules af_packet atkbd i8042 psmouse"
 			modules="$modules virtio_pci virtio_mmio"
