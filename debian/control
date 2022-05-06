@@ -3,7 +3,7 @@ Section: utils
 Priority: optional
 Uploaders: Michael Prokop <mika@debian.org>, Ben Hutchings <benh@debian.org>
 Maintainer: Debian kernel team <debian-kernel@lists.debian.org>
-Build-Depends: debhelper-compat (= 12), bash-completion
+Build-Depends: debhelper-compat (= 12), bash-completion, shunit2 <!nocheck>
 Rules-Requires-Root: no
 Standards-Version: 4.1.5
 Vcs-Browser: https://salsa.debian.org/kernel-team/initramfs-tools
