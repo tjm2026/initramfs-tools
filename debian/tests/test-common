@@ -13,7 +13,7 @@ if [ -z "$KVER" ]; then
 	exit 2
 fi
 
-if [ -n "${AUTOPKGTEST_TMP}" ]; then
+if [ -n "${AUTOPKGTEST_TMP-}" ]; then
 	export TMPDIR="${AUTOPKGTEST_TMP}"
 fi
 
