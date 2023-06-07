@@ -162,3 +162,15 @@ run_qemu() {
 	_run_qemu "panic=-1"
 	grep -qF "${INIT_MESSAGE}" "${OUTPUT}"
 }
+
+check_no_output() {
+	local msg="$1"
+	if grep -qF "${msg}" "${OUTPUT}"; then
+		echo >&2 "E: Message '${msg}' found in log output '${OUTPUT}."
+		exit 1
+	fi
+}
+
+check_no_network_configuration() {
+	check_no_output "Waiting up to 180 secs for"
+}
