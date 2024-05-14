@@ -37,8 +37,11 @@ test -n "${ROOTDISK_LINUX_NAME}" || ROOTDISK_LINUX_NAME=vda
 # Create a root fs with a trivial userspace
 ROOTDIR="$(mktemp -d)"
 INIT_MESSAGE='root fs init system started successfully'
-for subdir in bin dev lib proc run sbin sys usr usr/bin; do
+for subdir in dev proc run sys usr usr/bin usr/lib usr/sbin; do
 	mkdir "${ROOTDIR}/${subdir}"
+done
+for subdir in bin lib sbin; do
+	ln -s "usr/$subdir" "${ROOTDIR}/${subdir}"
 done
 cat >"${ROOTDIR}/sbin/init" <<EOF
 #!/bin/sh -e
@@ -53,7 +56,7 @@ EOF
 chmod a+x "${ROOTDIR}/sbin/init"
 cp /usr/lib/klibc/bin/sh "${ROOTDIR}/bin/sh"
 cp /usr/lib/klibc/bin/poweroff "${ROOTDIR}/bin/poweroff"
-cp "$(dpkg -L libklibc | grep '^/lib/klibc.*\.so$')" "${ROOTDIR}/lib/"
+cp "$(dpkg -L libklibc | grep '/klibc-.*\.so$')" "${ROOTDIR}/lib/"
 
 # VM output file
 OUTPUT="$(mktemp)"
