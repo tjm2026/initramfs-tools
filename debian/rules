@@ -22,3 +22,8 @@ override_dh_install:
 
 override_dh_installinitramfs:
 	@:
+
+override_dh_auto_test:
+ifeq (,$(filter nocheck,$(DEB_BUILD_OPTIONS)))
+	tests/functions_test
+endif
