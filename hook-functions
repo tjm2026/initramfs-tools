@@ -434,6 +434,14 @@ dep_add_modules_mount()
 		return
 	fi
 
+	# Return upon finding a zfs because when used as rootfs it is
+	# not presented as a typical mount point like other fs, so that
+	# can not be handled with commands below. Since zfs has its own
+	# addons in the zfs-initramfs package, do nothing here.
+	if [ "${FSTYPE}" = "zfs" ]; then
+		return
+	fi
+
 	if [ "$dir" = / ] && [ "${dev_node}" = "/dev/root" ] ; then
 		if [ -b "${dev_node}" ]; then
 			# Match it to the canonical device name by UUID
