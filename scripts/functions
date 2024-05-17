@@ -152,8 +152,7 @@ _uptime() {
 }
 
 time_elapsed() {
-	# shellcheck disable=SC2154
-	if [ -z "$starttime" ]; then
+	if [ -z "${starttime-}" ]; then
 		log_failure_msg "time_elapsed() called before \$starttime initialized"
 		echo 0
 	fi
@@ -219,9 +218,9 @@ _set_netdev_from_ip_param()
 	local IFS=:
 	set -f
 	# shellcheck disable=SC2086
-	set -- ${IP}
+	set -- ${IP-}
 	set +f
-	if [ -n "$6" ]; then
+	if [ -n "${6-}" ]; then
 		DEVICE="$6"
 		return 0
 	fi
@@ -271,7 +270,7 @@ _update_ip_param()
 	# shellcheck disable=SC2086
 	set -- ${IP}
 	set +f
-	if [ -z "$6" ] && [ $# -ge 2 ] && [ -n "${DEVICE}" ]; then
+	if [ -z "${6-}" ] && [ $# -ge 2 ] && [ -n "${DEVICE-}" ]; then
 		IP="$1:$2:$3:$4:$5:${DEVICE}"
 		shift 6 || shift $#
 		IP="${IP}:$*"
@@ -290,7 +289,7 @@ configure_networking()
 	# for a device.
 	if _set_netdev_from_ip_param; then
 		netdev_desc="${DEVICE}"
-	elif [ -n "${BOOTIF}" ]; then
+	elif [ -n "${BOOTIF-}" ]; then
 		# pxelinux sets BOOTIF to a value based on the mac address of the
 		# network card used to PXE boot
 		# pxelinux sets BOOTIF to 01-$mac_address
@@ -313,14 +312,14 @@ configure_networking()
 
 		_set_netdev_from_hw_address "${bootif_mac}"
 		netdev_desc="device with address ${bootif_mac}"
-	elif [ -n "${DEVICE}" ]; then
+	elif [ -n "${DEVICE-}" ]; then
 		netdev_desc="${DEVICE}"
 	else
 		netdev_desc="any network device"
 	fi
 
 	# networking already configured thus bail out
-	[ -n "${DEVICE}" ] && [ -e /run/net-"${DEVICE}".conf ] && return 0
+	[ -n "${DEVICE-}" ] && [ -e /run/net-"${DEVICE}".conf ] && return 0
 
 	local netdevwait=180
 	log_begin_msg "Waiting up to ${netdevwait} secs for ${netdev_desc} to become available"
@@ -329,9 +328,9 @@ configure_networking()
 			log_failure_msg "Network device did not appear in time"
 			break
 		fi
-		if [ -n "${DEVICE}" ]; then
+		if [ -n "${DEVICE-}" ]; then
 			[ -e "/sys/class/net/${DEVICE}" ] && break
-		elif [ -n "${bootif_mac}" ]; then
+		elif [ -n "${bootif_mac-}" ]; then
 			_set_netdev_from_hw_address "${bootif_mac}" && break
 		else
 			_usable_netdev_exists && break
@@ -353,11 +352,11 @@ configure_networking()
 		# The NIC is to be configured if this file does not exist.
 		# Ip-Config tries to create this file and when it succeds
 		# creating the file, ipconfig is not run again.
-		for x in /run/net-"${DEVICE}".conf /run/net-*.conf ; do
+		for x in /run/net-"${DEVICE-}".conf /run/net-*.conf ; do
 			[ -e "$x" ] && break 2
 		done
 
-		case ${IP} in
+		case "${IP-}" in
 		none|off)
 			# Do nothing
 			;;
@@ -375,7 +374,7 @@ configure_networking()
 	done
 
 	# source ipconfig output
-	if [ -n "${DEVICE}" ]; then
+	if [ -n "${DEVICE-}" ]; then
 		# source specific bootdevice
 		. "/run/net-${DEVICE}.conf"
 		netinfo_to_resolv_conf /etc/resolv.conf "/run/net-${DEVICE}.conf"
@@ -517,7 +516,7 @@ read_fstab_entry() {
 					;;
 				esac
 				if [ "$MNT_DIR" = "$1" ]; then
-					if [ -n "$2" ]; then
+					if [ -n "${2-}" ]; then
 						[ "$MNT_TYPE" = "$2" ] || continue;
 					fi
 					found=0
