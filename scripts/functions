@@ -373,17 +373,17 @@ configure_networking()
 		esac
 	done
 
-	# source ipconfig output
-	if [ -n "${DEVICE-}" ]; then
-		# source specific bootdevice
-		. "/run/net-${DEVICE}.conf"
-		netinfo_to_resolv_conf /etc/resolv.conf "/run/net-${DEVICE}.conf"
-	else
-		# source any interface...
-		# ipconfig should have quit after first response
-		. /run/net-*.conf
-		netinfo_to_resolv_conf /etc/resolv.conf /run/net-*.conf
-	fi
+	# source ipconfig output (first try specific bootdevice, then any
+	# interface...). ipconfig should have quit after first response
+	local file
+	for file in "/run/net-${DEVICE-}.conf" /run/net-*.conf; do
+		if [ -e "$file" ]; then
+			. "$file"
+			break
+		fi
+	done
+
+	netinfo_to_resolv_conf /etc/resolv.conf "/run/net-${DEVICE-}.conf" /run/net-*.conf
 
 	# shellcheck disable=SC2169
 	if test -n "${HOSTNAME-}"; then
@@ -408,6 +408,7 @@ netinfo_to_resolv_conf()
 			IPV4ROUTE0GATEWAY IPV4ROUTE1SUBNET IPV4ROUTE1GATEWAY IPV4GATEWAY \
 			IPV4DNS0 IPV4DNS1 HOSTNAME DNSDOMAIN NISDOMAIN ROOTSERVER ROOTPATH \
 			filename UPTIME DHCPLEASETIME DOMAINSEARCH
+		[ -e "$net_file" ] || continue
 		. "$net_file" || { echo "Error: Failed to source $net_file" >&2; return 1; }
 		if test -n "${DNSDOMAIN}"; then
 			domain="${DNSDOMAIN}"
