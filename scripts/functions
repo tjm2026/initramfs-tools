@@ -488,7 +488,7 @@ persist_hostname()
 	local domain="${2-}"
 
 	echo "$hostname" > /etc/hostname
-	hostname -F /etc/hostname
+	echo "$hostname" > /proc/sys/kernel/hostname
 	_generate_hosts_content "$hostname" "$domain" > /etc/hosts
 }
 
