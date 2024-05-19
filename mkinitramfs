@@ -130,7 +130,7 @@ done
 
 # Check busybox dependency
 if [ "${BUSYBOX}" = "y" ] && [ -z "${BUSYBOXDIR}" ]; then
-	echo >&2 "E: @BUSYBOX_PACKAGES@, version @BUSYBOX_MIN_VERSION@ or later, is required but not installed"
+	echo >&2 "E: @BUSYBOX_PACKAGES@ is required but not installed"
 	exit 1
 fi
 
