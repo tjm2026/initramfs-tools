@@ -62,10 +62,10 @@ test -n "${ROOTDISK_LINUX_NAME}" || ROOTDISK_LINUX_NAME=vda
 # Create a root fs with a trivial userspace
 ROOTDIR="${BASEDIR}/rootdir"
 INIT_MESSAGE='root fs init system started successfully'
-for subdir in "" dev proc run sys usr usr/bin usr/lib usr/sbin; do
+for subdir in "" dev proc run sys usr usr/bin usr/lib usr/lib64 usr/sbin; do
 	mkdir "${ROOTDIR}/${subdir}"
 done
-for subdir in bin lib sbin; do
+for subdir in bin lib lib64 sbin; do
 	ln -s "usr/$subdir" "${ROOTDIR}/${subdir}"
 done
 cat >"${ROOTDIR}/sbin/init" <<EOF
