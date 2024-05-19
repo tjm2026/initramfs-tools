@@ -1,23 +1,15 @@
-Tests: amd64-klibc
-Depends: @, qemu-system-x86, linux-image-amd64 | linux-image-generic:amd64, klibc-utils, genext2fs, zstd
-Restrictions: skip-not-installable
+Tests: qemu-klibc
+Architecture: amd64 armhf s390x
+Depends: @, ipxe-qemu, qemu-efi-arm [armhf], qemu-kvm, linux-image-generic, klibc-utils, genext2fs, zstd
 
-Tests: amd64-busybox
-Depends: @, qemu-system-x86, linux-image-amd64 | linux-image-generic:amd64, klibc-utils, busybox | busybox-initramfs, genext2fs, zstd
-Restrictions: skip-not-installable
+Tests: qemu-busybox
+Architecture: amd64 armhf s390x
+Depends: @, ipxe-qemu, qemu-efi-arm [armhf], qemu-kvm, linux-image-generic, klibc-utils, busybox | busybox-initramfs, genext2fs, zstd
 
-Tests: amd64-ata-only
-Depends: @, qemu-system-x86, linux-image-amd64 | linux-image-generic:amd64, klibc-utils, genext2fs, zstd
-Restrictions: skip-not-installable
+Tests: qemu-ata-only
+Architecture: amd64
+Depends: @, qemu-kvm, linux-image-generic, klibc-utils, genext2fs, zstd
 
-Tests: amd64-virtio-only
-Depends: @, qemu-system-x86, linux-image-amd64 | linux-image-generic:amd64, klibc-utils, genext2fs, zstd
-Restrictions: skip-not-installable
-
-Tests: amd64-separate-usr
-Depends: @, qemu-system-x86, linux-image-amd64 | linux-image-generic:amd64, klibc-utils, genext2fs, zstd
-Restrictions: skip-not-installable
-
-Tests: amd64-panic-shell
-Depends: @, qemu-system-x86, linux-image-amd64 | linux-image-generic:amd64, klibc-utils, genext2fs, zstd
-Restrictions: skip-not-installable
+Tests: qemu-virtio-only qemu-separate-usr qemu-panic-shell
+Architecture: amd64 arm64 armhf ppc64el s390x
+Depends: @, ipxe-qemu, qemu-efi-aarch64 [arm64], qemu-efi-arm [armhf], qemu-kvm, seabios [ppc64el], linux-image-generic, klibc-utils, genext2fs, zstd
