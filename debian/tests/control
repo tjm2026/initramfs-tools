@@ -1,15 +1,39 @@
 Tests: qemu-klibc
 Architecture: amd64 armhf s390x
-Depends: @, ipxe-qemu, qemu-efi-arm [armhf], qemu-kvm, linux-image-generic, klibc-utils, genext2fs, zstd
+Depends: genext2fs,
+         ipxe-qemu,
+         klibc-utils,
+         linux-image-generic,
+         qemu-efi-arm [armhf],
+         qemu-kvm,
+         zstd,
+         @
 
 Tests: qemu-busybox
 Architecture: amd64 armhf s390x
-Depends: @, ipxe-qemu, qemu-efi-arm [armhf], qemu-kvm, linux-image-generic, klibc-utils, busybox | busybox-initramfs, genext2fs, zstd
+Depends: busybox | busybox-initramfs,
+         genext2fs,
+         ipxe-qemu,
+         klibc-utils,
+         linux-image-generic,
+         qemu-efi-arm [armhf],
+         qemu-kvm,
+         zstd,
+         @
 
 Tests: qemu-ata-only
 Architecture: amd64
-Depends: @, qemu-kvm, linux-image-generic, klibc-utils, genext2fs, zstd
+Depends: genext2fs, klibc-utils, linux-image-generic, qemu-kvm, zstd, @
 
 Tests: qemu-virtio-only qemu-separate-usr qemu-panic-shell
 Architecture: amd64 arm64 armhf ppc64el s390x
-Depends: @, ipxe-qemu, qemu-efi-aarch64 [arm64], qemu-efi-arm [armhf], qemu-kvm, seabios [ppc64el], linux-image-generic, klibc-utils, genext2fs, zstd
+Depends: genext2fs,
+         ipxe-qemu,
+         klibc-utils,
+         linux-image-generic,
+         qemu-efi-aarch64 [arm64],
+         qemu-efi-arm [armhf],
+         qemu-kvm,
+         seabios [ppc64el],
+         zstd,
+         @
