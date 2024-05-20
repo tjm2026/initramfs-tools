@@ -636,7 +636,8 @@ dep_add_modules()
 
 	for device in /sys/bus/platform/drivers/panel-edp/* \
 	              /sys/bus/platform/drivers/panel-simple/* \
-		      /sys/bus/dp-aux/drivers/panel-simple-dp-aux/*; do
+	              /sys/bus/dp-aux/drivers/panel-simple-dp-aux/* \
+	              /sys/bus/mipi-dsi/drivers/*panel*/*; do
 		if [ -d "$device" ] && [ "$(basename "$device")" != "module" ]; then
 			sys_walk_mod_add "$device"
 		fi
