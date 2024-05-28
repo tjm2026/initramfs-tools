@@ -57,38 +57,35 @@ add_modules_from_file()
 # whether a warning should be printed in that case.)
 add_firmware()
 {
-	local firmware suffix fwloc fw_path_para path_firmware
+	local firmware found_fwloc fwloc fw_path_para path suffix
 
 	firmware="${1}"
 
 	read -r fw_path_para < /sys/module/firmware_class/parameters/path
 
 	for suffix in "" ".zst" ".xz"; do
-		if { [ -n "$fw_path_para" ] && [ -e "${DESTDIR}/${fw_path_para}/${firmware}${suffix}" ]; } \
-		|| [ -e "${DESTDIR}/lib/firmware/updates/${version?}/${firmware}${suffix}" ] \
-		|| [ -e "${DESTDIR}/lib/firmware/updates/${firmware}${suffix}" ] \
-		|| [ -e "${DESTDIR}/lib/firmware/${version}/${firmware}${suffix}" ] \
-		|| [ -e "${DESTDIR}/lib/firmware/${firmware}${suffix}" ]; then
-			return 0
-		fi
-	done
-
-	for suffix in "" ".zst" ".xz"; do
-		[ -n "$fw_path_para" ] && path_firmware="${fw_path_para}/${firmware}${suffix}" || path_firmware=
-		for fwloc in "$path_firmware" \
-			"/lib/firmware/updates/${version}/${firmware}${suffix}" \
-			"/lib/firmware/updates/${firmware}${suffix}" \
-			"/lib/firmware/${version}/${firmware}${suffix}" \
-			"/lib/firmware/${firmware}${suffix}"; do
-			if [ -e "$fwloc" ]; then
-				copy_file firmware "$fwloc"
+		for path in ${fw_path_para:+"$fw_path_para"} \
+			"/lib/firmware/updates/${version?}" \
+			"/lib/firmware/updates" \
+			"/lib/firmware/${version}" \
+			"/lib/firmware"; do
+			fwloc="${path}/${firmware}${suffix}"
+			if [ -e "${DESTDIR}${fwloc}" ]; then
+				# DESTDIR already contains a matching firmware file.
 				return 0
+			fi
+			if [ -z "${found_fwloc}" ] && [ -e "${fwloc}" ]; then
+				found_fwloc="$fwloc"
 			fi
 		done
 	done
 
-	# We can't figure out where to get that firmware from.
-	return 1
+	if [ -z "${found_fwloc}" ]; then
+		# We can't figure out where to get that firmware from.
+		return 1
+	fi
+
+	copy_file firmware "${found_fwloc}"
 }
 
 # Add dependent modules + eventual firmware
