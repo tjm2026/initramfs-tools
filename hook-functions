@@ -568,7 +568,7 @@ dep_add_modules()
 	              /sys/bus/platform/drivers/platform-framebuffer/* \
 	              /sys/bus/platform/drivers/simple-framebuffer/* \
 	              /sys/bus/platform/drivers/vesa-framebuffer/* \
-		      /sys/bus/coreboot/drivers/framebuffer/*; do
+	              /sys/bus/coreboot/drivers/framebuffer/*; do
 		if [ -d "$device" ]; then
 			walk_graphics=no
 			break
