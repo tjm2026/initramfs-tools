@@ -366,9 +366,6 @@ list)
 	;;
 esac
 
-# Resolve hidden dependencies
-hidden_dep_add_modules
-
 # Add firmware for built-in code
 add_builtin_firmware
 
@@ -428,6 +425,9 @@ run_scripts "${CONFDIR}"/hooks
 for b in $(cd "${DESTDIR}/scripts" && find . -mindepth 1 -type d); do
 	cache_run_scripts "${DESTDIR}" "/scripts/${b#./}"
 done
+
+# Resolve hidden dependencies
+hidden_dep_add_modules
 
 # decompress modules for boot speed, if possible
 find "${DESTDIR}/${MODULESDIR}" -name '*.ko.*' | while read -r ko; do
