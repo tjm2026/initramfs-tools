@@ -8,6 +8,7 @@ Copyright: 2005 - 2011 maximilian attems <maks@debian.org>
            2008 - 2010 Martin Michlmayr <tbm@cyrius.com>
            2007 - 2011 Michael Prokop <mika@debian.org>
            2005 - 2009 Scott James Remnant <scott@ubuntu.com>
+           2009 - 2024 Ben Hutchings <benh@debian.org>
            2018 - 2024 Benjamin Drung <bdrung@debian.org>
 License: GPL-2+
  This program is free software; you can redistribute it and/or modify
