@@ -1,3 +1,101 @@
+initramfs-tools (0.143) experimental; urgency=medium
+
+  [ Gioele Barabucci ]
+  * [4ae8280] d/initramfs-tools.maintscripts: Remove code for ancient versions
+
+  [ наб ]
+  * [5774cc3] Respect fw_path_para in add_firmware()
+  * [c9fa064] Handle compressed firmware in add_firmware()
+  * [1aa6118] Support ZSTD-compressed firmware in add_firmware()
+
+  [ Benjamin Drung ]
+  * [3d29bf9] Configure /etc/resolv.conf and persist hostname
+  * [5339f25] Add unit tests for netinfo_to_resolv_conf
+  * [78b408c] Support "set -u"
+  * [124d98b] test: Fix too small ext2 block count
+  * [c8d88a5] test-common: Use one common temporary directory
+  * [b33e6c8] Update lintian override to format for lintian 2.116.3
+  * [613c4f5] Convert debian/copyright to machine-readable format
+  * [ad808f4] Switch to debhelper 13
+  * [5908b3c] Bump Standards-Version to 4.7.0
+  * [0c23673] Drop Breaks/Conflicts that predate Debian 10 "buster" and Ubuntu
+    20.04 "focal"
+  * [2239b0e] test-common: Support "set -u"
+  * [680698c] test-common: Wrap long qemu-system-x86_64 line
+  * [7bcc5ae] autopkgtest: Explicitly specify supported architectures
+  * [c25336f] autopkgtest: Rely on linux-image-generic alias on Debian
+  * [028d6e0] autopkgtest: Group tests with identical dependencies
+  * [8e8554b] test: Add random number generator to qemu
+  * [ea3e090] Run autopkgtest on more architectures
+  * [1f6bfe7] test: Call qemu with -nodefaults
+  * [5171920] test: log build_initramfs call
+  * [9a10673] persist_hostname: fix missing hostname command
+  * [e114943] mkinitramfs: Simplify pipefail implementation
+  * [dbd1a56] copy_exec: ignore ldd output lines not starting with a tab
+    (LP: #2046570)
+  * [995a33c] Run wrap-and-sort
+  * [c9d970c] initramfs-tools-core: drop support for upgrading from < 0.138
+  * [f9dbdc6] test: Check that the network is not configured
+  * [3c02697] test: create /lib64 to /usr/lib64 symlink as well
+  * [d75a58b] Bring up networking if ip is specified on cmdline
+    (Closes: #789067) (LP: #1463846)
+  * [05692dc] Merge consecutive manual_add_modules calls into one
+  * [05ea8a5] Skip compression support check if /boot/config-${version} is
+    missing (LP: #2018171)
+  * [b3e8cc4] Use dracut-install in manual_add_modules (LP: #2031185)
+  * [e6ad401] mkinitramfs: indent code that writes the outfile
+  * [215a713] hook-functions: Shorten add_firmware
+  * [b83a651] Add myself to debian/copyright
+  * [946c3c9] refactor: Introduce debian/tests/run-qemu
+  * [0cefa93] hook-utils: fix tab/spaces indentation
+  * [ead1b47] mkinitramfs: Resolve hidden dependencies after all modules were
+    copied
+  * [9a297f5] reduce number of dracut-install calls (LP: #2065180)
+
+  [ Luca Boccassi ]
+  * [90addd0] Check for the kconfig in /lib/modules/ too
+
+  [ szubersk ]
+  * [67bddc4] Fix/ignore ShellCheck findings
+  * [9da9969] Silence unnecessary `ln -f` warning
+
+  [ Alper Nebi Yasak ]
+  * [88dc091] hook-functions: Don't walk graphics modules if corebootfb is
+    available
+  * [1eb6511] hook-functions: dep_add_modules: Properly include panel drivers
+  * [3c86dba] hook-functions: sys_walk_mod_add: Add devlink suppliers as
+    dependencies
+  * [85239a1] hook-functions: auto_add_modules: Add modules for MT8173/8183
+    Chromebooks
+  * [36c7300] hook-functions: dep_add_modules: Include mipi-dsi panel drivers
+  * [465ae6b] hook-functions: dep_add_modules: Generalise wildcard for panel
+    drivers
+  * [03d196f] test: Increase QEMU timeout to 120s
+  * [8aec852] hook_functions: dep_add_modules: Use heuristics for a generic
+    framebuffer
+
+  [ Aron Xu ]
+  * [d7b6cec] hook-functions: return from dep_add_modules_mount() for zfs
+    (Closes: #934736)
+
+  [ Adam Vodopjan ]
+  * [fbc178e] unmkinitramfs: add count_bytes iflag in a dd call
+
+  [ Ben Hutchings ]
+  * [8801fda] debian/tests/test-common: Update klibc.so installation for
+    /usr-move
+  * [ff983a1] Add myself to debian/copyright
+
+  [ Paul Aurich ]
+  * [13b88ca] scripts/functions: Don't die if configure_networking times out
+    (Closes: #1025730)
+
+  [ Arnaud Rebillout ]
+  * [8f2f49e] Add hyper-keyboard module, needed to enter LUKS password in
+    Hyper-V (Closes: #1028511)
+
+ -- Ben Hutchings <benh@debian.org>  Sat, 01 Jun 2024 22:54:45 +0200
+
 initramfs-tools (0.142) unstable; urgency=medium
 
   [ Dan Streetman ]
