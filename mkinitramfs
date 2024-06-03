@@ -269,19 +269,19 @@ fi
 
 # Prepare to clean up temporary files on exit
 DESTDIR=
+__TMPMAINFILES=
 __TMPCPIOGZ=
-__TMPMAINCPIO=
 __TMPEARLYCPIO=
 __MODULES_TO_ADD=
 # shellcheck disable=SC2317
 clean_on_exit() {
 	if [ "${keep}" = "y" ]; then
 		echo "Working files in ${DESTDIR:-<not yet created>}," \
-			"early initramfs in ${__TMPEARLYCPIO:-<not yet created>}," \
-			"main initramfs in ${__TMPMAINCPIO:-<not yet created>} and" \
+			"list of files for main initramfs in ${__TMPMAINFILES:-<not yet created>}," \
+			"early initramfs in ${__TMPEARLYCPIO:-<not yet created>} and" \
 			"overlay in ${__TMPCPIOGZ:-<not yet created>}"
 	else
-		for path in "${DESTDIR}" "${__TMPCPIOGZ}" "${__TMPMAINCPIO}" "${__TMPEARLYCPIO}" "${__MODULES_TO_ADD}"; do
+		for path in "${DESTDIR}" "${__TMPMAINFILES}" "${__TMPCPIOGZ}" "${__TMPEARLYCPIO}" "${__MODULES_TO_ADD}"; do
 			test -z "${path}" || rm -rf "${path}"
 		done
 	fi
@@ -293,8 +293,8 @@ trap "exit 1" INT TERM	# makes the EXIT trap effective even when killed
 [ -n "${TMPDIR}" ] && [ ! -w "${TMPDIR}" ] && unset TMPDIR
 DESTDIR="$(mktemp -d "${TMPDIR:-/var/tmp}/mkinitramfs_XXXXXX")" || exit 1
 chmod 755 "${DESTDIR}"
+__TMPMAINFILES="$(mktemp "${TMPDIR:-/var/tmp}/mkinitramfs-MAIN_files_XXXXXX")" || exit 1
 __TMPCPIOGZ="$(mktemp "${TMPDIR:-/var/tmp}/mkinitramfs-OL_XXXXXX")" || exit 1
-__TMPMAINCPIO="$(mktemp "${TMPDIR:-/var/tmp}/mkinitramfs-MAIN_XXXXXX")" || exit 1
 __TMPEARLYCPIO="$(mktemp "${TMPDIR:-/var/tmp}/mkinitramfs-FW_XXXXXX")" || exit 1
 __MODULES_TO_ADD="$(mktemp "${TMPDIR:-/var/tmp}/modules_XXXXXX")" || exit 1
 
@@ -500,11 +500,7 @@ fi
 		find . || { echo "E: mkinitramfs failure find $?" >&2; echo 1 >&3; exit; }
 	} | {
 		LC_ALL=C sort || { echo "E: mkinitramfs failure sort $?" >&2; echo 1 >&3; exit; }
-	} | {
-		# shellcheck disable=SC2086
-		cpio --quiet $cpio_owner_root $cpio_reproducible -o -H newc >"${__TMPMAINCPIO}" ||
-			{ echo "E: mkinitramfs failure cpio $?" >&2; echo 1 >&3; exit; }
-	}
+	} > "${__TMPMAINFILES}" || echo $? >&3
 } 3>&1 | { read -r exit_code; exit "${exit_code:-0}"; } || exit $?
 
 {
@@ -513,7 +509,11 @@ fi
 			cat "${__TMPEARLYCPIO}" || { echo 1 >&3; exit; }
 		fi
 
-		$compress -c "${__TMPMAINCPIO}" ||
+		{
+			# shellcheck disable=SC2086
+			cpio --quiet $cpio_owner_root $cpio_reproducible -o -H newc -D "${DESTDIR}" <"${__TMPMAINFILES}" ||
+				{ echo "E: mkinitramfs failure cpio $?" >&2; echo 1 >&3; exit; }
+		} | $compress -c ||
 			{ echo "E: mkinitramfs failure $compress $?" >&2; echo 1 >&3; exit; }
 
 		if [ -s "${__TMPCPIOGZ}" ]; then
