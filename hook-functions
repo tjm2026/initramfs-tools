@@ -412,12 +412,18 @@ block_dev_mod_add()
 add_loaded_modules()
 {
 	local pattern="$1"
-	local module builtin
+	local module device builtin
 	builtin="/lib/modules/$(uname -r)/modules.builtin"
 
 	for module in /sys/module/$pattern; do
 		if [ -d "$module" ]; then
 			manual_add_modules "$(basename "$module")"
+		fi
+	done
+	# shellcheck disable=SC2231
+	for device in /sys/module/$pattern/drivers/*/*; do
+		if [ -d "$device" ] && [ "$(basename "$device")" != "module" ]; then
+			sys_walk_mod_add "$device"
 		fi
 	done
 	if [ -f "$builtin" ]; then
