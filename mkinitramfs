@@ -21,6 +21,7 @@ Options:
   -c compress	Override COMPRESS setting in initramfs.conf.
   -d confdir	Specify an alternative configuration directory.
   -l level	Override COMPRESSLEVEL setting in initramfs.conf.
+  -m modules	Override MODULES setting in initramfs.conf.
   -k		Keep temporary directory used to make the image.
   -o outfile	Write to outfile.
   -r root	Override ROOT setting in initramfs.conf.
@@ -36,7 +37,7 @@ usage_error()
 	exit 2
 }
 
-OPTIONS=$(getopt -o c:d:hl:ko:r:v --long help -n "$0" -- "$@") || usage_error
+OPTIONS=$(getopt -o c:d:hl:m:ko:r:v --long help -n "$0" -- "$@") || usage_error
 
 eval set -- "$OPTIONS"
 
@@ -60,6 +61,10 @@ while true; do
 		;;
 	-l)
 		compresslevel="$2"
+		shift 2
+		;;
+	-m)
+		modules="$2"
 		shift 2
 		;;
 	-o)
@@ -257,6 +262,7 @@ if [ -d "${outfile}" ]; then
 	exit 1
 fi
 
+MODULES="${modules:-$MODULES}"
 MODULESDIR="/lib/modules/${version}"
 
 if [ ! -e "${MODULESDIR}" ]; then
