@@ -35,6 +35,10 @@ ppc64el)
 	;;
 esac
 
+if [ -c /dev/kvm ] && [ "$ARCHITECTURE" != "ppc64el" ]; then
+	machine="${machine:+$machine,}accel=kvm:tcg"
+fi
+
 if test -f "${efi_vars-}"; then
 	efi_vars_copy="$(mktemp -t "${efi_vars##*/}.XXXXXXXXXX")"
 	cp "$efi_vars" "$efi_vars_copy"
