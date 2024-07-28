@@ -1,3 +1,9 @@
+initramfs-tools (0.143.1) unstable; urgency=medium
+
+  * Upload to unstable
+
+ -- Ben Hutchings <benh@debian.org>  Sun, 28 Jul 2024 20:03:20 +0200
+
 initramfs-tools (0.143) experimental; urgency=medium
 
   [ Gioele Barabucci ]
