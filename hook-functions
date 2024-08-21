@@ -103,7 +103,7 @@ manual_add_modules()
 apply_add_modules()
 {
 	# shellcheck disable=SC2046
-	_call_dracut_install $(sort -u "$__MODULES_TO_ADD")
+	_call_dracut_install $(sort -u "$__MODULES_TO_ADD") || return $?
 	true > "$__MODULES_TO_ADD"
 }
 

@@ -430,7 +430,7 @@ for file in /etc/modprobe.d/*.conf /lib/modprobe.d/*.conf ; do
 done
 
 # Copy kernel modules here, because some hooks rely on them being copied
-apply_add_modules
+apply_add_modules || exit $?
 run_scripts /usr/share/initramfs-tools/hooks
 run_scripts "${CONFDIR}"/hooks
 
@@ -439,7 +439,7 @@ for b in $(cd "${DESTDIR}/scripts" && find . -mindepth 1 -type d); do
 	cache_run_scripts "${DESTDIR}" "/scripts/${b#./}"
 done
 
-apply_add_modules
+apply_add_modules || exit $?
 # Resolve hidden dependencies
 hidden_dep_add_modules
 
