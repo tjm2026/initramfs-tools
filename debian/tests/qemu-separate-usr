@@ -1,6 +1,6 @@
 #!/bin/sh -e
 
-SUPPORTED_FLAVOURS='amd64 arm64 armmp powerpc64 s390x generic'
+SUPPORTED_FLAVOURS='amd64 arm64 armmp powerpc64le s390x generic'
 ROOTDISK_QEMU_IF=virtio
 ROOTDISK_LINUX_NAME=vda
 USRDISK="$(mktemp)"
