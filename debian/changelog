@@ -1,3 +1,37 @@
+initramfs-tools (0.144) unstable; urgency=medium
+
+  [ Benjamin Drung ]
+  * [d730a39] Replace copy_modules_dir by manual_add_modules calls
+  * [fbed3de] autopkgtest: Enable KVM if available
+  * [2033d83] mkinitramfs: Use pipefail for creating final initrd.img file
+  * [ce03a2e] mkinitramfs: Do not store intermediate main cpio archive
+  * [135c59c] install hid-multitouch module for Surface Pro 4 Keyboard
+    (LP: #1772094)
+  * [a3428db] fsck: Mention file system name in failed identification
+    warning
+  * [6fc11ff] Move shellcheck configuration to .shellcheckrc
+  * [8510fab] Check shell scripts for POSIX sh compliance
+
+  [ Alper Nebi Yasak ]
+  * [f495e29] hook-functions: auto_add_modules: Add onboard_usb_hub,
+    onboard_usb_dev
+  * [5a1ae97] hook-functions: add_loaded_modules: Walk bound devices for
+    suppliers
+  * [852334e] d/gbp.conf: Set gbp-dch options matching existing changelog
+    entries
+  * [a89788e] mkinitramfs: Add -m argument to override MODULES setting
+
+  [ Ben Hutchings ]
+  * [b641a97] hook_functions: Fix copy_file with source including a
+    directory symlink
+  * [d3150d8] autopkgtest: Fix name of ppc64el kernel flavour
+  * [1e2fe3f] autopkgtest: Fix test failure when built-in drivers request
+    firmware
+  * [347c542] mkinitramfs, hook-functions: Exit with error if dracut-
+    install fails (Closes: #1079066)
+
+ -- Ben Hutchings <benh@debian.org>  Thu, 22 Aug 2024 01:59:34 +0200
+
 initramfs-tools (0.143.1) unstable; urgency=medium
 
   * Upload to unstable
