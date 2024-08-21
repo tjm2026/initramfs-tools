@@ -16,7 +16,7 @@ set -eu
 # Qemu first. Following patch should be refreshed:
 # https://lore.kernel.org/all/20180314190814.22631-1-benjamin.drung@profitbricks.com/
 
-SUPPORTED_FLAVOURS='amd64 arm64 armmp powerpc64 s390x generic'
+SUPPORTED_FLAVOURS='amd64 arm64 armmp powerpc64le s390x generic'
 ROOTDISK_QEMU_IF=virtio
 ROOTDISK_LINUX_NAME=vda
 . debian/tests/test-common
