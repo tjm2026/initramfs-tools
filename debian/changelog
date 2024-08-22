@@ -1,3 +1,11 @@
+initramfs-tools (0.145) unstable; urgency=medium
+
+  * [f1db745] autopkgtest: Run tests as root (Closes: #1078168)
+  * [984bdc7] hook-functions: copy_file: Canonicalise target filename
+    (Closes: #1079276)
+
+ -- Ben Hutchings <benh@debian.org>  Thu, 22 Aug 2024 17:12:25 +0200
+
 initramfs-tools (0.144) unstable; urgency=medium
 
   [ Benjamin Drung ]
