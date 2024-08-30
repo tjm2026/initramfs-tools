@@ -730,6 +730,7 @@ auto_add_modules()
 			modules="$modules =drivers/bus"
 			modules="$modules =drivers/clk"
 			modules="$modules =drivers/devfreq"
+			modules="$modules =drivers/dma"
 			modules="$modules =drivers/extcon"
 			modules="$modules =drivers/gpio"
 			modules="$modules =drivers/hwspinlock"
