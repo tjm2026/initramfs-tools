@@ -695,8 +695,6 @@ auto_add_modules()
 			modules="$modules =drivers/usb/musb"
 			modules="$modules =drivers/usb/renesas_usbhs"
 			modules="$modules =drivers/usb/typec/tcpm"
-			# and any extcon drivers for USB
-			modules="$modules extcon-usb-gpio extcon-usbc-cros-ec"
 			# Add the axp20x_usb_power power supply driver,
 			# required to initialize the USB host controllers
 			# on a number of armhf systems
@@ -732,6 +730,7 @@ auto_add_modules()
 			# Any of these might be needed by other drivers
 			modules="$modules =drivers/bus"
 			modules="$modules =drivers/clk"
+			modules="$modules =drivers/extcon"
 			modules="$modules =drivers/gpio"
 			modules="$modules =drivers/i2c/busses"
 			modules="$modules =drivers/i2c/muxes"
@@ -741,6 +740,7 @@ auto_add_modules()
 			modules="$modules =drivers/pinctrl"
 			modules="$modules =drivers/regulator"
 			modules="$modules =drivers/reset"
+			modules="$modules =drivers/soc"
 			modules="$modules =drivers/spi"
 			modules="$modules =drivers/usb/phy"
 
