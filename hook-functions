@@ -700,6 +700,9 @@ auto_add_modules()
 			# USB disk already mounted as root
 			modules="$modules onboard_usb_hub onboard_usb_dev"
 
+			# needed for USB on some Qualcomm devices
+			modules="$modules =net/qrtr"
+
 			# Include all keyboard drivers and all HID drivers
 			# unless we're sure they don't support keyboards.
 			# hid-*ff covers various game controllers with
