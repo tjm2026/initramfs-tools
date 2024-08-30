@@ -739,6 +739,7 @@ auto_add_modules()
 			modules="$modules =drivers/mailbox"
 			modules="$modules =drivers/memory"
 			modules="$modules =drivers/mfd"
+			modules="$modules =drivers/nvmem"
 			modules="$modules =drivers/pci/controller"
 			modules="$modules =drivers/phy"
 			modules="$modules =drivers/pinctrl"
@@ -763,10 +764,6 @@ auto_add_modules()
 				sb1000.ko sierra_net.ko team tokenring tun.ko \
 				veth.ko wan wimax wireless xen-netback.ko \
 				zaurus.ko
-
-			# Required to initialize Ethernet (FEC) on ARM64 iMX8M
-			# devices.
-			modules="$modules nvmem-imx-ocotp"
 		;;
 		ide)
 			modules="$modules =drivers/ide"
