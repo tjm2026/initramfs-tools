@@ -752,6 +752,7 @@ auto_add_modules()
 			modules="$modules =drivers/spi"
 			modules="$modules =drivers/spmi"
 			modules="$modules =drivers/usb/phy"
+			modules="$modules =drivers/watchdog"
 
 			# Needed for periodic fsck
 			modules="$modules =drivers/rtc"
