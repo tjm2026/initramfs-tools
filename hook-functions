@@ -720,8 +720,6 @@ auto_add_modules()
 				hid-speedlink.ko hid-tivo.ko hid-twinhan.ko \
 				hid-uclogic.ko hid-wacom.ko hid-waltop.ko \
 				hid-wiimote.ko hid-zydacron.ko
-			# needed to access keyboard on some ChromeOS devices
-			modules="$modules cros_ec_spi"
 			modules="$modules =drivers/input/serio"
 			modules="$modules =drivers/tty/serial"
 
@@ -742,6 +740,7 @@ auto_add_modules()
 			modules="$modules =drivers/nvmem"
 			modules="$modules =drivers/pci/controller"
 			modules="$modules =drivers/phy"
+			modules="$modules =drivers/platform/chrome"
 			modules="$modules =drivers/power"
 			modules="$modules =drivers/pinctrl"
 			modules="$modules =drivers/regulator"
