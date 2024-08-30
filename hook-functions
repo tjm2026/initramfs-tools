@@ -725,6 +725,7 @@ auto_add_modules()
 			# needed to access keyboard in Gen2 Hyper-V virtual
 			# machines (e.g. full disk encryption scenarios)
 			modules="$modules hyperv-keyboard"
+			modules="$modules =drivers/tty/serial"
 
 			# Any of these might be needed by other drivers
 			modules="$modules =drivers/bus"
