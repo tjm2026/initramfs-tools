@@ -733,6 +733,7 @@ auto_add_modules()
 			modules="$modules =drivers/extcon"
 			modules="$modules =drivers/gpio"
 			modules="$modules =drivers/hwspinlock"
+			modules="$modules =drivers/interconnect"
 			modules="$modules =drivers/i2c/busses"
 			modules="$modules =drivers/i2c/muxes"
 			modules="$modules =drivers/mfd"
@@ -803,7 +804,7 @@ auto_add_modules()
 			modules="$modules mediatek-drm pwm-mtk-disp anx7625 parade_ps8640"
 			# For panel/backlight on MNT Reform 2
 			modules="$modules pwm_imx27 nwl-dsi ti-sn65dsi86 imx-dcss"
-			modules="$modules mux-mmio mxsfb imx8mq-interconnect"
+			modules="$modules mux-mmio mxsfb"
 		;;
 		esac
 	done
