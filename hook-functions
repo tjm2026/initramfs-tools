@@ -736,6 +736,7 @@ auto_add_modules()
 			modules="$modules =drivers/interconnect"
 			modules="$modules =drivers/i2c/busses"
 			modules="$modules =drivers/i2c/muxes"
+			modules="$modules =drivers/mailbox"
 			modules="$modules =drivers/mfd"
 			modules="$modules =drivers/pci/controller"
 			modules="$modules =drivers/phy"
