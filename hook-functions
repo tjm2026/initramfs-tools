@@ -875,6 +875,17 @@ hidden_dep_add_modules()
 			mt6397)
 				echo mtk-pmic-wrap
 				;;
+			qmi_helpers)
+				echo qrtr
+				;;
+			panel-edp)
+				# panels don't have devlink to backlight
+				echo pwm_bl
+				;;
+			msm)
+				# DP devices which don't have devlinks
+				echo pmic_glink_altmode gpio_sbu_mux
+				;;
 			esac
 		done
 		)
