@@ -163,10 +163,10 @@ add_builtin_firmware()
 #
 # The target file's containing directories are created if necessary.
 #
-# If the source file name includes a symlink, and the canonical name
-# of the source is not the same as the target, the source file is
-# copied to its canonical name in the initramfs and the target is
-# created as a symlink.
+# If the source file name includes a symlink, other than usr-merge
+# symlinks, and the canonical name of the source is not the same as
+# the target, the source file is copied to its canonical name in the
+# initramfs and the target is created as a symlink.
 #
 # Returns:
 # * If the file was copied successfully, 0
@@ -189,7 +189,12 @@ copy_file() {
 	# will work
 	target="$(realpath -ms "/${target}")" || return 2
 
-	# Canonicalise usr-merged target directories
+	# Canonicalise usr-merged directories
+	case "${src}" in
+	/bin/* | /lib* | /sbin/*)
+		[ "$(readlink -f /bin)" = /usr/bin ] && src="/usr${src}"
+		;;
+	esac
 	case "${target}" in
 	/bin/* | /lib* | /sbin/*) target="/usr${target}" ;;
 	esac
