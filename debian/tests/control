@@ -58,3 +58,7 @@ Depends: genext2fs,
          seabios [ppc64el],
          zstd,
          @
+
+Tests: copy-file
+Restrictions: needs-root, breaks-testbed, skip-not-installable, superficial, allow-stderr
+Depends: linux-image-generic, zstd, @
