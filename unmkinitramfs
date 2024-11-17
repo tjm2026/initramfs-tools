@@ -103,13 +103,9 @@ splitinitramfs()
 			break
 		fi
 
-		# Extract to early, early2, ... subdirectories
+		# Extract to cpio1, cpio2, ... subdirectories
 		count=$((count + 1))
-		if [ $count -eq 1 ]; then
-			subdir=early
-		else
-			subdir=early$count
-		fi
+		subdir=cpio$count
 		dd < "$initramfs" skip=$start count=$((end - start)) iflag=skip_bytes,count_bytes 2> /dev/null |
 		(
 			if [ -n "$dir" ]; then
@@ -127,7 +123,9 @@ splitinitramfs()
 		trap 'rm -f "$subarchive"' EXIT
 		dd < "$initramfs" skip="$end" iflag=skip_bytes 2> /dev/null \
 			> "$subarchive"
-		xcpio "$subarchive" "${dir:+$dir/main}" -i "$@"
+		count=$((count + 1))
+		subdir=cpio$count
+		xcpio "$subarchive" "${dir:+$dir/$subdir}" -i "$@"
 	else
 		# Don't use subdirectories (for backward compatibility)
 		xcpio "$initramfs" "$dir" -i "$@"
