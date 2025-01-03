@@ -630,6 +630,9 @@ dep_add_modules()
 		fi
 	done
 
+	# May be necessary to use firmware framebuffers, if built as modules
+	modules="$modules simpledrm simplefb"
+
 	# Sys walk graphics for machines that don't have a generic framebuffer
 	# device and wouldn't have a working video console otherwise.
 	walk_graphics=yes
@@ -638,7 +641,7 @@ dep_add_modules()
 	              /sys/bus/platform/drivers/simple-framebuffer/* \
 	              /sys/bus/platform/drivers/vesa-framebuffer/* \
 	              /sys/bus/coreboot/drivers/framebuffer/*; do
-		if [ -d "$device" ]; then
+		if [ -d "$device" ] && [ "$(basename "$device")" != "module" ]; then
 			walk_graphics=no
 			break
 		fi
@@ -847,6 +850,7 @@ auto_add_modules()
 			modules="$modules =drivers/usb/storage"
 		;;
 		fb)
+			modules="$modules simpledrm simplefb"
 			# For machines that don't have a generic framebuffer device.
 			modules="$modules rockchipdrm pwm-cros-ec pwm_bl pwm-rockchip panel-simple"
 			modules="$modules analogix-anx6345 pwm-sun4i sun4i-drm sun8i-mixer panel-edp"
