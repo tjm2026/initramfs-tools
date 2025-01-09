@@ -1,4 +1,5 @@
 # -*- mode: sh -*-
+# shellcheck shell=sh
 
 # Find kernel flavour and release
 KVER=
