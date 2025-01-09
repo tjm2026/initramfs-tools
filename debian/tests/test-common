@@ -136,10 +136,8 @@ poweroff
 EOF
 
 	. /usr/share/initramfs-tools/hook-functions
-	verbose=y
-	DESTDIR="$root_dir"
 	for binary in /usr/bin/cat /usr/bin/ip /usr/bin/ps /usr/sbin/sysctl; do
-		copy_exec "$binary"
+		verbose=y DESTDIR="$root_dir" copy_exec "$binary"
 	done
 }
 
