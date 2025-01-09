@@ -94,7 +94,7 @@ cp "$(dpkg -L libklibc | grep '/klibc-.*\.so$')" "${ROOTDIR}/lib/"
 OUTPUT="${BASEDIR}/output.log"
 
 prepare_network_dumping_rootfs() {
-	local root_dir="${1-$ROOTDIR}"
+	local root_dir="$ROOTDIR"
 	echo "I: Preparing network dumping rootfs in $root_dir..."
 	cat >"${root_dir}/usr/sbin/init" <<EOF
 #!/bin/sh
