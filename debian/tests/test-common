@@ -18,7 +18,7 @@ fi
 # avoid warnings for this (see #1078168).
 tr '\0' '\n' < "/lib/modules/$KVER/modules.builtin.modinfo" \
 | sed -n -e 's/^[^=]*\.firmware=//p' \
-| while read fw_file; do
+| while read -r fw_file; do
 	mkdir -p "/lib/firmware/$(dirname "$fw_file")"
 	touch "/lib/firmware/$fw_file"
 done
