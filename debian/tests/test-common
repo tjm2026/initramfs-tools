@@ -149,12 +149,13 @@ build_initramfs() {
 }
 
 build_fs_ext2() {
+	local blocks inodes
 	local dir="${1}"
 	local disk="${2}"
 
 	# Get directory size
-	local blocks="$(du --summarize "${dir}" | cut -f 1)"
-	local inodes="$(du --summarize --inodes "${dir}" | cut -f 1)"
+	blocks="$(du --summarize "${dir}" | cut -f 1)"
+	inodes="$(du --summarize --inodes "${dir}" | cut -f 1)"
 
 	# Add fudge factor
 	blocks="$((blocks + 28 + blocks / 4))"
