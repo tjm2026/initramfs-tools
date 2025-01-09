@@ -7,10 +7,10 @@ SUPPORTED_FLAVOURS='alpha-smp amd64 arm64 armmp parisc loong64 m68k powerpc64 po
 SOURCEDIR=/usr/lib/initramfs-test-copy-file
 
 mkdir -p "${SOURCEDIR}/dir1"
-echo -n 1 >"${SOURCEDIR}/dir1/file1"
+printf "1" >"${SOURCEDIR}/dir1/file1"
 ln -s dir1 "${SOURCEDIR}/dir2"
-echo -n 22 >"${SOURCEDIR}/file2"
-echo -n 333 >"${SOURCEDIR}/file3"
+printf "22" >"${SOURCEDIR}/file2"
+printf "333" >"${SOURCEDIR}/file3"
 
 cat >>"${CONFDIR}/initramfs.conf" <<EOF
 MODULES=list
