@@ -15,6 +15,7 @@ lsinitramfs "${INITRAMFS}" | grep -qw busybox
 
 build_rootfs_ext2
 
+# shellcheck disable=SC2119
 run_qemu
 check_no_network_configuration
 
