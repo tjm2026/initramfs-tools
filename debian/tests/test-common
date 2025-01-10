@@ -171,12 +171,12 @@ build_rootfs_ext2() {
 }
 
 _run_qemu() {
-	local extra_params="$*"
+	local extra_append="$1"
 
 	echo "I: Running qemu (with a timeout of $QEMU_TIMEOUT seconds)..."
 	timeout --foreground "$QEMU_TIMEOUT" \
 		debian/tests/run-qemu /boot/vmlinu*-"${KVER}" "${INITRAMFS}" \
-		"root=/dev/${ROOTDISK_LINUX_NAME} ${extra_params}" -nographic \
+		"root=/dev/${ROOTDISK_LINUX_NAME} ${extra_append}" -nographic \
 		-drive "file=${ROOTDISK},if=${ROOTDISK_QEMU_IF},media=disk,format=raw" \
 		${USRDISK:+-drive "file=${USRDISK},if=${USRDISK_QEMU_IF},media=disk,format=raw"} \
 		-device "virtio-net-pci,netdev=lan0,mac=52:54:00:65:43:21" \
@@ -188,11 +188,11 @@ _run_qemu() {
 
 run_qemu_nocheck() {
 	# hide error messages from autopkgtest
-	_run_qemu 2>&1 "$@"
+	_run_qemu 2>&1 "${1-}"
 }
 
 run_qemu() {
-	_run_qemu "panic=-1 $*"
+	_run_qemu "panic=-1 ${1-}"
 	grep -qF "${INIT_MESSAGE}" "${OUTPUT}"
 }
 
