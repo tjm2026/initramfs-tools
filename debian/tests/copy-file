@@ -1,4 +1,5 @@
-#!/bin/sh -e
+#!/bin/sh
+set -e
 
 SUPPORTED_FLAVOURS='alpha-smp amd64 arm64 armmp parisc loong64 m68k powerpc64 powerpc64le riscv64 s390x sparc64-smp generic'
 . debian/tests/test-common
@@ -17,7 +18,8 @@ BUSYBOX=n
 EOF
 
 cat >"${CONFDIR}/hooks/initramfs-test-copy-file" <<EOF
-#!/bin/sh -e
+#!/bin/sh
+set -e
 
 test "\$1" = prereqs && exit
 
