@@ -396,7 +396,7 @@ configure_networking()
 # remaining parameters: /run/net-<device> style files
 netinfo_to_resolv_conf()
 {
-	local domain="" n="" nameservers="" resolv_conf="" search="" output="$1" CR="
+	local domain="" n="" nameservers="" net_file="" resolv_conf="" search="" output="$1" CR="
 "
 	shift
 
