@@ -813,7 +813,6 @@ auto_add_modules()
 		;;
 		scsi)
 			modules="$modules =drivers/scsi"
-			modules="$modules =drivers/ufs"
 			modules="$modules mptfc mptsas mptscsih mptspi zfcp"
 		;;
 		ata)
@@ -822,6 +821,7 @@ auto_add_modules()
 		block)
 			modules="$modules =drivers/block"
 			modules="$modules =drivers/nvme"
+			modules="$modules =drivers/ufs"
 			modules="$modules vmd"
 		;;
 		ubi)
