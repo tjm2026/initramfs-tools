@@ -386,9 +386,7 @@ configure_networking()
 
 	netinfo_to_resolv_conf /etc/resolv.conf "/run/net-${DEVICE-}.conf" /run/net-*.conf
 
-	# shellcheck disable=SC2169
 	if test -n "${HOSTNAME-}"; then
-		# shellcheck disable=SC2169
 		persist_hostname "${HOSTNAME}" "${DNSDOMAIN-}"
 	fi
 }
@@ -603,13 +601,11 @@ _checkfs_once()
 	if [ "${quiet}" = n ]
 	then
 		log_begin_msg "Will now check $NAME file system"
-		# shellcheck disable=SC2086
 		logsave -a -s $FSCK_LOGFILE fsck $spinner $force $fix -V -t "$TYPE" "$DEV"
 		FSCKCODE=$?
 		log_end_msg
 	else
 		log_begin_msg "Checking $NAME file system"
-		# shellcheck disable=SC2086
 		logsave -a -s $FSCK_LOGFILE fsck $spinner $force $fix -T -t "$TYPE" "$DEV"
 		FSCKCODE=$?
 		log_end_msg
