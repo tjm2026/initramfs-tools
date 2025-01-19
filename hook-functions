@@ -693,7 +693,7 @@ dep_add_modules()
 # The modules "most" classes added per default to the initramfs
 auto_add_modules()
 {
-	local arg
+	local arg exclude exclude_dir
 	local modules=
 
 	if [ "$#" -eq 0 ] ; then
@@ -783,16 +783,14 @@ auto_add_modules()
 			modules="$modules =drivers/rtc"
 		;;
 		net)
-			copy_modules_dir kernel/drivers/net \
-				appletalk arcnet bonding can cdc-phonet.ko \
-				cdc_mbim.ko cdc_subset.ko cx82310_eth.ko \
-				dummy.ko gl620a.ko hamradio hippi hso.ko \
-				huawei_cdc_ncm.ko ifb.ko ipheth.ko irda \
-				kalmia.ko lg-vl600.ko macvlan.ko macvtap.ko \
-				net1080.ko pcmcia plusb.ko qmi_wwan.ko \
-				sb1000.ko sierra_net.ko team tokenring tun.ko \
-				veth.ko wan wimax wireless xen-netback.ko \
-				zaurus.ko
+			exclude="cdc_mbim|ipheth|qmi_wwan|sierra_net|tun|veth|xen-netback"
+			exclude_dir="isdn|net/(802|ethernet|llc|phy|team)|uwb|wan|wireless"
+			_call_dracut_install -P "/((${exclude})\.ko|(${exclude_dir})/)" \
+				-s "eth_type_trans|register_virtio_device|usbnet_open" \
+				"=drivers/net"
+			modules="$modules =drivers/net/ethernet =drivers/net/mdio"
+			modules="$modules =drivers/net/phy cdc_eem ch9200 ipvlan"
+			modules="$modules netconsole r8153_ecm"
 		;;
 		ide)
 			modules="$modules =drivers/ide"
