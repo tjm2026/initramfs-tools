@@ -909,7 +909,7 @@ hidden_dep_add_modules()
 				;;
 			msm)
 				# DP devices which don't have devlinks
-				echo pmic_glink_altmode gpio_sbu_mux
+				echo pmic_glink_altmode gpio_sbu_mux qrtr
 				;;
 			esac
 		done
