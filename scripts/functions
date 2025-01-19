@@ -660,6 +660,31 @@ mountfs()
 	${type}_mount_fs "$1"
 }
 
+# Filter matching items out of a comma-separated list.
+# $1=list
+# $2=pattern to match (may include shell wildcards)
+list_filter_out()
+{
+	local pattern="$2"
+	local item result
+	local IFS=,
+	set -f
+	# shellcheck disable=SC2086
+	set -- $1
+	set +f
+	for item in "$@"; do
+		# shellcheck disable=SC2254
+		case "$item" in
+		$pattern)
+			;;
+		*)
+			result="${result:+$result,}${item}"
+			;;
+		esac
+	done
+	echo "$result"
+}
+
 # Mount the root file system.  It should be overridden by all
 # boot scripts.
 mountroot()
