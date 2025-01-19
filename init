@@ -101,7 +101,10 @@ for x in $(cat /proc/cmdline); do
 		ROOTFLAGS="-o ${x#rootflags=}"
 		;;
 	rootfstype=*)
-		ROOTFSTYPE="${x#rootfstype=}"
+		# Linux interprets 'rootfstype=*tmpfs*' to control the
+		# initramfs filesystem; we should remove 'tmpfs' from
+		# the list
+		ROOTFSTYPE="$(list_filter_out "${x#rootfstype=}" tmpfs)"
 		;;
 	rootdelay=*)
 		ROOTDELAY="${x#rootdelay=}"
