@@ -276,7 +276,7 @@ copy_exec() {
 		# Handle common dlopen() dependency (Debian bug #950254)
 		case "${x}" in
 		*/libpthread.so.*)
-			copy_libgcc "${x%/*}" || return
+			copy_libgcc || return
 			;;
 		esac
 
@@ -287,12 +287,20 @@ copy_exec() {
 	done
 }
 
+# Copy libgcc_s.so for the running architecture to the initramfs.
+# This function takes no parameter.
+#
+# Returns:
+# * If the library was copied successfully or already existed, 0
+# * On error, >0
 copy_libgcc() {
 	local libdir library
 
-	libdir="$1"
-	for library in "${libdir}"/libgcc_s.so.[1-9]; do
-		copy_exec "${library}" || return
+	for libdir in $(ld.so --list-diagnostics | sed -n 's/^path.system_dirs.*="\(.*\)"$/\1/p'); do
+		for library in "${libdir}"/libgcc_s.so.[1-9]; do
+			[ -e "$library" ] || continue
+			copy_exec "${library}" || return
+		done
 	done
 }
 
