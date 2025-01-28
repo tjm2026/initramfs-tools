@@ -150,6 +150,7 @@ build_fs_ext2() {
 	local blocks inodes
 	local dir="${1}"
 	local disk="${2}"
+	local label="${3-}"
 
 	# Get directory size
 	blocks="$(du --summarize "${dir}" | cut -f 1)"
@@ -159,7 +160,7 @@ build_fs_ext2() {
 	blocks="$((blocks + 28 + blocks / 4))"
 	inodes="$((inodes + 10))"
 
-	set -- -b "${blocks}" -N "${inodes}" -U -d "${dir}" "${disk}"
+	set -- -b "${blocks}" -N "${inodes}" ${label:+-L "$label"} -U -d "${dir}" "${disk}"
 	echo "build_fs_ext2: genext2fs $*"
 	# genext2fs writes status messages to stderr; hide that from
 	# autopkgtest
