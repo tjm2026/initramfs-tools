@@ -93,6 +93,7 @@ OUTPUT="${BASEDIR}/output.log"
 
 prepare_network_dumping_rootfs() {
 	local root_dir="${1-$ROOTDIR}"
+	echo "I: Preparing network dumping rootfs in $root_dir..."
 	cat >"${root_dir}/usr/sbin/init" <<EOF
 #!/bin/sh
 echo "I: Executing /usr/sbin/init from root fs"
@@ -157,9 +158,11 @@ build_fs_ext2() {
 	blocks="$((blocks + 28 + blocks / 4))"
 	inodes="$((inodes + 10))"
 
+	set -- -b "${blocks}" -N "${inodes}" -U -d "${dir}" "${disk}"
+	echo "build_fs_ext2: genext2fs $*"
 	# genext2fs writes status messages to stderr; hide that from
 	# autopkgtest
-	genext2fs 2>&1 -b "${blocks}" -N "${inodes}" -U -d "${dir}" "${disk}"
+	genext2fs 2>&1 "$@"
 }
 
 build_rootfs_ext2() {
