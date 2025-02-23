@@ -403,10 +403,10 @@ netinfo_to_resolv_conf()
 	for net_file in "$@"; do
 		# Define sourced variables as local to avoid causing side effects.
 		# shellcheck disable=SC2034
-		local DEVICE PROTO IPV4ADDR IPV4BROADCAST IPV4NETMASK IPV4ROUTE0SUBNET \
-			IPV4ROUTE0GATEWAY IPV4ROUTE1SUBNET IPV4ROUTE1GATEWAY IPV4GATEWAY \
-			IPV4DNS0 IPV4DNS1 HOSTNAME DNSDOMAIN NISDOMAIN ROOTSERVER ROOTPATH \
-			filename UPTIME DHCPLEASETIME DOMAINSEARCH
+		local DEVICE="" PROTO="" IPV4ADDR="" IPV4BROADCAST="" IPV4NETMASK="" IPV4ROUTE0SUBNET="" \
+			IPV4ROUTE0GATEWAY="" IPV4ROUTE1SUBNET="" IPV4ROUTE1GATEWAY="" IPV4GATEWAY="" \
+			IPV4DNS0="" IPV4DNS1="" HOSTNAME="" DNSDOMAIN="" NISDOMAIN="" ROOTSERVER="" ROOTPATH="" \
+			filename="" UPTIME="" DHCPLEASETIME="" DOMAINSEARCH=""
 		[ -e "$net_file" ] || continue
 		. "$net_file" || { echo "Error: Failed to source $net_file" >&2; return 1; }
 		if test -n "${DNSDOMAIN}"; then
