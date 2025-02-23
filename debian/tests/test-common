@@ -74,7 +74,8 @@ for subdir in bin lib lib64 sbin; do
 	ln -s "usr/$subdir" "${ROOTDIR}/${subdir}"
 done
 cat >"${ROOTDIR}/sbin/init" <<EOF
-#!/bin/sh -e
+#!/bin/sh
+set -e
 test -b /dev/${ROOTDISK_LINUX_NAME}
 test -d /proc/1
 test -d /run/initramfs

@@ -1,4 +1,5 @@
-#!/bin/sh -e
+#!/bin/sh
+set -e
 
 # The qemu machines on arm64 and ppc64el are too slow for MODULES=most.
 SUPPORTED_FLAVOURS='amd64 armmp s390x generic'
