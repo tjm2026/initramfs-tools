@@ -11,10 +11,11 @@ BUSYBOX=n
 FSTYPE=ext2
 EOF
 build_initramfs
-! lsinitramfs "${INITRAMFS}" | grep -qw busybox
+! lsinitramfs "${INITRAMFS}" | grep -qw busybox || { echo "Error: busybox found in ${INITRAMFS}!" >&2; exit 1; }
 
 build_rootfs_ext2
 
+# shellcheck disable=SC2119
 run_qemu
 check_no_network_configuration
 

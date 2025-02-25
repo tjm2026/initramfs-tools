@@ -1,4 +1,5 @@
 # -*- mode: sh -*-
+# shellcheck shell=sh
 
 # Find kernel flavour and release
 KVER=
@@ -17,7 +18,7 @@ fi
 # avoid warnings for this (see #1078168).
 tr '\0' '\n' < "/lib/modules/$KVER/modules.builtin.modinfo" \
 | sed -n -e 's/^[^=]*\.firmware=//p' \
-| while read fw_file; do
+| while read -r fw_file; do
 	mkdir -p "/lib/firmware/$(dirname "$fw_file")"
 	touch "/lib/firmware/$fw_file"
 done
@@ -93,7 +94,7 @@ cp "$(dpkg -L libklibc | grep '/klibc-.*\.so$')" "${ROOTDIR}/lib/"
 OUTPUT="${BASEDIR}/output.log"
 
 prepare_network_dumping_rootfs() {
-	local root_dir="${1-$ROOTDIR}"
+	local root_dir="$ROOTDIR"
 	echo "I: Preparing network dumping rootfs in $root_dir..."
 	cat >"${root_dir}/usr/sbin/init" <<EOF
 #!/bin/sh
@@ -135,10 +136,8 @@ poweroff
 EOF
 
 	. /usr/share/initramfs-tools/hook-functions
-	verbose=y
-	DESTDIR="$root_dir"
 	for binary in /usr/bin/cat /usr/bin/ip /usr/bin/ps /usr/sbin/sysctl; do
-		copy_exec "$binary"
+		verbose=y DESTDIR="$root_dir" copy_exec "$binary"
 	done
 }
 
@@ -148,12 +147,13 @@ build_initramfs() {
 }
 
 build_fs_ext2() {
+	local blocks inodes
 	local dir="${1}"
 	local disk="${2}"
 
 	# Get directory size
-	local blocks="$(du --summarize "${dir}" | cut -f 1)"
-	local inodes="$(du --summarize --inodes "${dir}" | cut -f 1)"
+	blocks="$(du --summarize "${dir}" | cut -f 1)"
+	inodes="$(du --summarize --inodes "${dir}" | cut -f 1)"
 
 	# Add fudge factor
 	blocks="$((blocks + 28 + blocks / 4))"

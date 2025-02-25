@@ -28,9 +28,9 @@ grep -qF "(initramfs) " "${OUTPUT}"
 run_qemu_nocheck "panic=-1"
 check_no_network_configuration
 grep -qF "Rebooting automatically due to panic= boot argument" "${OUTPUT}"
-! grep -qF "(initramfs) " "${OUTPUT}"
+! grep -qF "(initramfs) " "${OUTPUT}" || { echo "Error: '(initramfs) ' found in output log!" >&2; exit 1; }
 
 run_qemu_nocheck "panic=0"
 check_no_network_configuration
 grep -qF "Halting automatically due to panic= boot argument" "${OUTPUT}"
-! grep -qF "(initramfs) " "${OUTPUT}"
+! grep -qF "(initramfs) " "${OUTPUT}" || { echo "Error: '(initramfs) ' found in output log!" >&2; exit 1; }
