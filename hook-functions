@@ -62,7 +62,9 @@ add_firmware()
 
 	firmware="${1}"
 
-	read -r fw_path_para < /sys/module/firmware_class/parameters/path
+	if [ -e /sys/module/firmware_class/parameters/path ]; then
+		read -r fw_path_para < /sys/module/firmware_class/parameters/path
+	fi
 
 	for suffix in "" ".zst" ".xz"; do
 		for path in ${fw_path_para:+"$fw_path_para"} \
@@ -119,7 +121,9 @@ _call_dracut_install()
 		dracut_verbose=-v
 	fi
 
-	read -r fw_path_para < /sys/module/firmware_class/parameters/path
+	if [ -e /sys/module/firmware_class/parameters/path ]; then
+		read -r fw_path_para < /sys/module/firmware_class/parameters/path
+	fi
 	/usr/lib/dracut/dracut-install -D "$DESTDIR" --kerneldir "/lib/modules/${version?}" \
 		--firmwaredirs "${fw_path_para:+${fw_path_para}:}/lib/firmware/updates/${version?}:/lib/firmware/updates:/lib/firmware/${version?}:/lib/firmware" \
 		${dracut_verbose-} -o -m "$@"
