@@ -81,23 +81,27 @@ splitinitramfs()
 		# very roughly based on linux/lib/earlycpio.c
 		end=$start
 		while true; do
-			if checkzero "$initramfs" $end; then
-				# This is the EOF marker.  There might
-				# be more zero padding before the next
-				# archive, so read through all of it.
-				end=$((end + 4))
+			magic="$(readhex "$initramfs" $end 6)" || break
+			test "$magic" = 070701 || test "$magic" = 070702 || break
+			namesize=$((0x$(readhex "$initramfs" $((end + 94)) 8)))
+			filesize=$((0x$(readhex "$initramfs" $((end + 54)) 8)))
+			nameoff=$((end + 110))
+			end=$(((nameoff + namesize + 3) & ~3))
+			end=$(((end + filesize + 3) & ~3))
+
+			# Check for EOF marker.  Note that namesize
+			# includes a null terminator.
+			if [ $namesize = 11 ] \
+			   && name="$(dd if="$initramfs" bs=1 skip=$nameoff count=$((namesize - 1)) 2> /dev/null)" \
+			   && [ "$name" = 'TRAILER!!!' ]; then
+				# There might be more zero padding
+				# before the next archive, so read
+				# through all of it.
 				while checkzero "$initramfs" $end; do
 					end=$((end + 4))
 				done
 				break
 			fi
-			magic="$(readhex "$initramfs" $end 6)" || break
-			test "$magic" = 070701 || test "$magic" = 070702 || break
-			namesize=0x$(readhex "$initramfs" $((end + 94)) 8)
-			filesize=0x$(readhex "$initramfs" $((end + 54)) 8)
-			end=$((end + 110))
-			end=$(((end + namesize + 3) & ~3))
-			end=$(((end + filesize + 3) & ~3))
 		done
 		if [ $end -eq $start ]; then
 			break
