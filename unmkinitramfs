@@ -119,8 +119,7 @@ splitinitramfs()
 
 	if [ "$end" -gt 0 ]; then
 		# Extract to main subdirectory
-		subarchive=$(mktemp "${TMPDIR:-/var/tmp}/unmkinitramfs_XXXXXX")
-		trap 'rm -f "$subarchive"' EXIT
+		subarchive="$tempdir/main-comp.cpio"
 		dd < "$initramfs" skip="$end" iflag=skip_bytes 2> /dev/null \
 			> "$subarchive"
 		count=$((count + 1))
@@ -167,6 +166,9 @@ done
 if [ $# -ne $expected_args ]; then
 	usage_error
 fi
+
+tempdir="$(mktemp -d "${TMPDIR:-/var/tmp}/unmkinitramfs_XXXXXX")"
+trap 'rm -rf "$tempdir"' EXIT
 
 # shellcheck disable=SC2086
 splitinitramfs "$1" "${2:-}" $cpio_opts
