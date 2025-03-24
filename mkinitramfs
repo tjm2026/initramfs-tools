@@ -37,7 +37,7 @@ usage_error()
 	exit 2
 }
 
-OPTIONS=$(getopt -o c:d:hl:m:ko:r:v --long help -n "$0" -- "$@") || usage_error
+OPTIONS=$(getopt -o c:d:hl:m:ko:r:v --long help,version -n "$0" -- "$@") || usage_error
 
 eval set -- "$OPTIONS"
 
@@ -82,6 +82,10 @@ while true; do
 	-v)
 		verbose="y"
 		shift
+		;;
+	--version)
+		echo "initramfs-tools @VERSION@"
+		exit 0
 		;;
 	--)
 		shift

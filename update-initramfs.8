@@ -12,6 +12,8 @@ update\-initramfs \- generate an initramfs image
 .RB [ \-b
 .IR directory ]
 .br
+.BR update\-initramfs " " \-\-version
+.br
 .BR update\-initramfs " " \-h
 .SH DESCRIPTION
 The
@@ -61,6 +63,10 @@ the chosen action.
 .TP
 \fB\-b \fI directory
 Set an different bootdir for the image creation.
+
+.TP
+\fB--version\fR
+Print the version information of the underlying initrd generation tool and exit.
 
 .TP
 \fB\-h\fR, \fB--help\fR
