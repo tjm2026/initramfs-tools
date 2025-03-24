@@ -172,28 +172,35 @@ build_rootfs_ext2() {
 }
 
 _run_qemu() {
-	local extra_append="$1"
+	local append="$1"
+	shift
 
 	echo "I: Running qemu (with a timeout of $QEMU_TIMEOUT seconds)..."
 	timeout --foreground "$QEMU_TIMEOUT" \
-		debian/tests/run-qemu /boot/vmlinu*-"${KVER}" "${INITRAMFS}" \
-		"root=/dev/${ROOTDISK_LINUX_NAME} ${extra_append}" -nographic \
+		debian/tests/run-qemu /boot/vmlinu*-"${KVER}" "${INITRAMFS}" "${append}" \
+		-nographic -chardev stdio,id=char0 -serial chardev:char0 "$@" \
+		| tee "${OUTPUT}"
+}
+
+# Run QEMU with default block and network devices
+_run_qemu_default_devices() {
+	local extra_append="$1"
+	_run_qemu "root=/dev/${ROOTDISK_LINUX_NAME} ${extra_append}" \
 		-drive "file=${ROOTDISK},if=${ROOTDISK_QEMU_IF},media=disk,format=raw" \
 		${USRDISK:+-drive "file=${USRDISK},if=${USRDISK_QEMU_IF},media=disk,format=raw"} \
 		-device "virtio-net-pci,netdev=lan0,mac=52:54:00:65:43:21" \
 		-netdev "user,id=lan0,net=10.0.3.0/24,ipv6-net=fec7::/48,hostname=pizza,dnssearch=test,domainname=example.com,bootfile=/path/to/bootfile2" \
 		-device "virtio-net-pci,netdev=lan1,mac=52:54:00:12:34:56" \
-		-netdev "user,id=lan1,hostname=goulash,dnssearch=example,dnssearch=example.net,domainname=test,bootfile=/path/to/bootfile" \
-		-chardev stdio,id=char0 -serial chardev:char0 | tee "${OUTPUT}"
+		-netdev "user,id=lan1,hostname=goulash,dnssearch=example,dnssearch=example.net,domainname=test,bootfile=/path/to/bootfile"
 }
 
 run_qemu_nocheck() {
 	# hide error messages from autopkgtest
-	_run_qemu 2>&1 "${1-}"
+	_run_qemu_default_devices 2>&1 "${1-}"
 }
 
 run_qemu() {
-	_run_qemu "panic=-1 ${1-}"
+	_run_qemu_default_devices "panic=-1 ${1-}"
 	grep -qF "${INIT_MESSAGE}" "${OUTPUT}"
 }
 
