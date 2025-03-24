@@ -228,6 +228,14 @@ class Check:
             self._check_is_subdict(expected_net_conf, actual_net_conf, log_prefix)
             print(f"compared {len(expected_net_conf)} items from {net_dev}")
 
+    def has_no_hostname(self) -> None:
+        """Check that the hostname is not set."""
+        hostname = self.command_outputs["hostname"].strip()
+        if hostname in ("", "(none)"):
+            print("hostname is not set")
+            return
+        self._error(f"hostname '{hostname}' is set")
+
     def has_no_running_processes(self) -> None:
         """Check that there are no remaining running processes from the initrd."""
         processes = drop_kernel_processes(self.get_commands_from_ps_output())
