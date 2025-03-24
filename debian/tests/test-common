@@ -194,6 +194,21 @@ _run_qemu_default_devices() {
 		-netdev "user,id=lan1,hostname=goulash,dnssearch=example,dnssearch=example.net,domainname=test,bootfile=/path/to/bootfile"
 }
 
+run_qemu_in_background() {
+	local rootdisk="$1"
+	local pidfile="$2"
+	local logfile="$3"
+	shift 3
+
+	echo "I: Running qemu in background..."
+	debian/tests/run-qemu /boot/vmlinu*-"${KVER}" "${INITRAMFS}" \
+		"root=/dev/${ROOTDISK_LINUX_NAME} panic=-1" -display none \
+		-drive "file=${rootdisk},if=${ROOTDISK_QEMU_IF},media=disk,format=raw" \
+		-device "virtio-net-pci,netdev=lan9,mac=52:54:00:12:33:21" \
+		-netdev "socket,id=lan9,listen=localhost:1234" \
+		-pidfile "${pidfile}" -serial "file:${logfile}" -daemonize "$@"
+}
+
 run_qemu_nocheck() {
 	# hide error messages from autopkgtest
 	_run_qemu_default_devices 2>&1 "${1-}"
@@ -201,6 +216,15 @@ run_qemu_nocheck() {
 
 run_qemu() {
 	_run_qemu_default_devices "panic=-1 ${1-}"
+	grep -qF "${INIT_MESSAGE}" "${OUTPUT}"
+}
+
+run_qemu_diskless_with_socket_network() {
+	local append="$1"
+	shift
+	_run_qemu "panic=-1 $append" \
+		-device "virtio-net-pci,netdev=lan0,mac=52:54:00:65:43:21" \
+		-netdev "socket,id=lan0,connect=localhost:1234" "$@"
 	grep -qF "${INIT_MESSAGE}" "${OUTPUT}"
 }
 
@@ -222,4 +246,26 @@ check_output() {
 
 check_no_network_configuration() {
 	check_no_output "Waiting up to 180 secs for"
+}
+
+wait_for_server_startup() {
+	local expected_log_line="$1"
+	local qemu_logfile="$2"
+	local server_pid="$3"
+	local timeout="$QEMU_TIMEOUT"
+
+	echo "Waiting up to $QEMU_TIMEOUT seconds for server (QEMU process $server_pid) to get started..."
+	while ! grep -q "$expected_log_line" "$qemu_logfile"; do
+		if ! test -d "/proc/$server_pid"; then
+			echo >&2 "Error: QEMU server process $server_pid disappeared."
+			return 1
+		fi
+		timeout=$((timeout - 1))
+		if test "$timeout" -le 0; then
+			echo >&2 "Error: server was not started within $QEMU_TIMEOUT seconds."
+			return 1
+		fi
+		sleep 1
+	done
+	echo "Server startup took $((QEMU_TIMEOUT - timeout)) seconds."
 }

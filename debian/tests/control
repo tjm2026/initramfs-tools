@@ -69,6 +69,28 @@ Depends: e2fsprogs,
          zstd,
          @
 
+Tests: qemu-net-iscsi
+Architecture: amd64 arm64 armhf ppc64el s390x
+Restrictions: breaks-testbed, needs-root
+Depends: busybox | busybox-initramfs,
+         dnsmasq,
+         e2fsprogs,
+         genext2fs,
+         iproute2,
+         ipxe-qemu,
+         klibc-utils,
+         linux-image-generic,
+         open-iscsi,
+         procps,
+         python3,
+         qemu-efi-aarch64 [arm64],
+         qemu-efi-arm [armhf],
+         qemu-kvm,
+         seabios [ppc64el],
+         tgt,
+         zstd,
+         @
+
 Tests: copy-file
 Restrictions: needs-root, breaks-testbed, skip-not-installable, superficial, allow-stderr
 Depends: linux-image-generic, zstd, @
