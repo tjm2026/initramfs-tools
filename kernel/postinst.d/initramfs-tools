@@ -6,6 +6,8 @@ bootopt=""
 
 command -v update-initramfs >/dev/null 2>&1 || exit 0
 
+test "$(update-initramfs --version | cut -d ' ' -f 1)" = initramfs-tools || exit 0
+
 # passing the kernel version is required
 if [ -z "${version}" ]; then
 	echo >&2 "W: initramfs-tools: ${DPKG_MAINTSCRIPT_PACKAGE:-kernel package} did not pass a version number"
