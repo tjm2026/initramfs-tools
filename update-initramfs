@@ -297,7 +297,7 @@ verbose=0
 
 ##
 
-OPTIONS=$(getopt -o "k:cudvtb:h?" --long help -n "$0" -- "$@") || usage_error
+OPTIONS=$(getopt -o "k:cudvtb:h?" --long help,version -n "$0" -- "$@") || usage_error
 
 eval set -- "$OPTIONS"
 
@@ -337,6 +337,10 @@ while true; do
 		;;
 	-h|-\?|--help)
 		usage
+		exit 0
+		;;
+	--version)
+		mkinitramfs --version
 		exit 0
 		;;
 	--)
