@@ -17,12 +17,12 @@ initramfs-tools (0.146) unstable; urgency=medium
   * [cb730ef] hook-functions: Add tty/serial drivers
   * [7033153] hook-functions: Add input/serio drivers
   * [c8a24d8] hook-functions: Add platform/chrome drivers
-  * [bc902ab] hook-functions: Handle msm hidden depency on qrtr
+  * [bc902ab] hook-functions: Handle msm hidden dependency on qrtr
   * [508c23b] hook-functions: Add msm to fb modules list
 
   [ Dmitry Baryshkov ]
   * [7328860] hook-functions: add missing module dependencies for Qualcomm
-    plaforms
+    platforms
 
   [ Ben Hutchings ]
   * [140c572] hook-functions: Expand documentation of copy_exec and
