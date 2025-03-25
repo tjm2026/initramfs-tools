@@ -707,11 +707,18 @@ dep_add_modules()
 auto_add_modules()
 {
 	local arg exclude exclude_dir
+	local block_modules=
 	local modules=
 
 	if [ "$#" -eq 0 ] ; then
 		set -- base net ide scsi block ata dasd firewire mmc usb_storage fb
 	fi
+
+	local blockfuncs="ahci_platform_get_resources|ata_scsi_ioctl|scsi_add_host|blk_cleanup_queue"
+	blockfuncs="${blockfuncs}|register_mtd_blktrans|scsi_esp_register|register_virtio_device"
+	blockfuncs="${blockfuncs}|usb_stor_disconnect|mmc_add_host|sdhci_add_host|scsi_add_host_with_dma"
+	blockfuncs="${blockfuncs}|blk_mq_alloc_disk|blk_mq_alloc_request|blk_mq_destroy_queue|blk_cleanup_disk"
+	blockfuncs="${blockfuncs}|dw_mc_probe|dw_mci_pltfm_register|nvme_init_ctrl"
 
 	for arg in "$@" ; do
 		case "$arg" in
@@ -812,16 +819,19 @@ auto_add_modules()
 			modules="$modules =drivers/mmc"
 		;;
 		scsi)
-			modules="$modules =drivers/scsi"
-			modules="$modules =drivers/ufs"
-			modules="$modules mptfc mptsas mptscsih mptspi zfcp"
+			_call_dracut_install -s "${blockfuncs}|iscsi_register_transport" \
+				"=drivers/message/fusion" "=drivers/scsi"
+			# The following modules are not covered by the symbol filter
+			# in the previous call but should be included anyway.
+			modules="$modules cxgb3i cxgb4i scsi_dh_alua scsi_dh_emc"
+			modules="$modules scsi_dh_rdac scsi_transport_srp"
 		;;
 		ata)
-			modules="$modules =drivers/ata"
+			block_modules="$block_modules =drivers/ata"
 		;;
 		block)
-			modules="$modules =drivers/block"
-			modules="$modules =drivers/nvme"
+			block_modules="$block_modules =drivers/block =drivers/nvme"
+			modules="$modules =drivers/ufs"
 			modules="$modules vmd"
 		;;
 		ubi)
@@ -850,6 +860,10 @@ auto_add_modules()
 
 	# shellcheck disable=SC2086
 	manual_add_modules $modules
+	if [ -n "$block_modules" ]; then
+		# shellcheck disable=SC2086
+		_call_dracut_install -s "${blockfuncs}" $block_modules
+	fi
 }
 
 # 'depmod' only looks at symbol dependencies and the 'softdep' module
