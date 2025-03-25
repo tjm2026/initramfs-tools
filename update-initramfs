@@ -14,6 +14,10 @@ set -e
 if [ -n "$DPKG_MAINTSCRIPT_PACKAGE" ] && [ $# = 1 ] && [ "$1" = -u ]; then
 	if dpkg-trigger --no-await update-initramfs; then
 		echo "update-initramfs: deferring update (trigger activated)"
+		# The /run/update-initramfs.dpkg-trigger file is just a workaround.
+		# The timestamp should be provided directly by the dpkg trigger.
+		# See https://bugs.debian.org/1099136
+		touch /run/update-initramfs.dpkg-trigger
 		exit 0
 	fi
 fi
@@ -229,6 +233,12 @@ set_highest_version()
 	version=${1}
 }
 
+has_been_updated_since_timestamp() {
+	local initramfs_timestamp timestamp="$1"
+	initramfs_timestamp=$(stat -c %Y "${initramfs}")
+	test "$initramfs_timestamp" -gt "$timestamp"
+}
+
 create()
 {
 	if [ -z "${version}" ]; then
@@ -268,6 +278,11 @@ update()
 
 	set_initramfs
 
+	if [ -n "${SINCE_TIMESTAMP-}" ] && has_been_updated_since_timestamp "$SINCE_TIMESTAMP"; then
+		echo "update-initramfs: ${initramfs} has already been updated since $(date -d "@$SINCE_TIMESTAMP" +%c)."
+		exit 0
+	fi
+
 	ro_boot_check
 
 	backup_initramfs
@@ -297,7 +312,7 @@ verbose=0
 
 ##
 
-OPTIONS=$(getopt -o "k:cudvtb:h?" --long help,version -n "$0" -- "$@") || usage_error
+OPTIONS=$(getopt -o "k:cudvtb:s:h?" --long help,version -n "$0" -- "$@") || usage_error
 
 eval set -- "$OPTIONS"
 
@@ -333,6 +348,16 @@ while true; do
 			echo "E: ${BOOTDIR} is not a directory." >&2
 			exit 1
 		fi
+		shift 2
+		;;
+	-s)
+		SINCE_TIMESTAMP="$2"
+		case "$SINCE_TIMESTAMP" in
+		*[!0-9]*)
+			echo "E: '${SINCE_TIMESTAMP}' is not a Unix time (seconds since 1970)." >&2
+			exit 1
+			;;
+		esac
 		shift 2
 		;;
 	-h|-\?|--help)
