@@ -1,3 +1,7 @@
+Tests: copy-file
+Restrictions: needs-root, breaks-testbed, skip-not-installable, superficial, allow-stderr
+Depends: linux-image-generic, zstd, @
+
 Tests: qemu-klibc
 Architecture: amd64 armhf s390x
 Restrictions: needs-root, breaks-testbed
@@ -90,7 +94,3 @@ Depends: busybox | busybox-initramfs,
          tgt,
          zstd,
          @
-
-Tests: copy-file
-Restrictions: needs-root, breaks-testbed, skip-not-installable, superficial, allow-stderr
-Depends: linux-image-generic, zstd, @
