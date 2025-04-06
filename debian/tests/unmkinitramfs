@@ -9,7 +9,7 @@ make_one_archive() {
 
 	case "$type" in
 	early)
-		dir_name=kernel
+		dir_name="kernel/dir$i"
 		;;
 	main)
 		dir_name="dir$i"
@@ -94,23 +94,13 @@ for n_early in 0 1 2; do
 			rm -rf "$AUTOPKGTEST_TMP/reference"
 			mkdir "$AUTOPKGTEST_TMP/reference"
 			for i in $(seq 0 $((n_early - 1))); do
-				if [ "$i" -eq 0 ]; then
-					dir_name=early
-				else
-					dir_name=early$((i + 1))
-				fi
-				ln -s ../input/"early$i" \
-				   "$AUTOPKGTEST_TMP/reference/$dir_name"
+				mkdir -p "$AUTOPKGTEST_TMP/reference/kernel"
+				ln -s ../../input/"early$i/kernel/dir$i" \
+				   "$AUTOPKGTEST_TMP/reference/kernel/"
 			done
 			for i in $(seq 0 $((n_main - 1))); do
-				if [ $n_early = 0 ]; then
-					ln -s ../input/"main$i/dir$i" \
-					   "$AUTOPKGTEST_TMP/reference/dir$i"
-				else
-					mkdir -p "$AUTOPKGTEST_TMP/reference/main"
-					ln -s ../../input/"main$i/dir$i" \
-					   "$AUTOPKGTEST_TMP/reference/main/dir$i"
-				fi
+				ln -s ../input/"main$i/dir$i" \
+				   "$AUTOPKGTEST_TMP/reference/"
 			done
 
 			# Compare reference and output
