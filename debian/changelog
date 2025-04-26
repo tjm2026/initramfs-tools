@@ -1,4 +1,4 @@
-initramfs-tools (0.142+deb12u3) unstable; urgency=medium
+initramfs-tools (0.142+deb12u3) bookworm; urgency=medium
 
   * Re-upload with clean debian directory
 
