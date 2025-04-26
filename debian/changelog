@@ -1,3 +1,9 @@
+initramfs-tools (0.142+deb12u3) unstable; urgency=medium
+
+  * Re-upload with clean debian directory
+
+ -- Ben Hutchings <benh@debian.org>  Sat, 26 Apr 2025 21:17:01 +0200
+
 initramfs-tools (0.142+deb12u2) bookworm; urgency=medium
 
   * [37a6e9e] hook-functions: Expand documentation of copy_exec and copy_file
