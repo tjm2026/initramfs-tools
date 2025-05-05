@@ -693,7 +693,7 @@ dep_add_modules()
 		modules="$modules sunvnet sunvdc"
 	fi
 
-	for device in /sys/bus/*/drivers/*panel*/*; do
+	for device in /sys/bus/*/drivers/*panel*/* /sys/module/*panel*/drivers/*/*; do
 		if [ -d "$device" ] && [ "$(basename "$device")" != "module" ]; then
 			sys_walk_mod_add "$device"
 		fi
