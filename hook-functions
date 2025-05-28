@@ -183,7 +183,10 @@ copy_file() {
 	src="${2}"
 	target="${3:-$2}"
 
-	[ -f "${src}" ] || return 2
+	if [ ! -f "${src}" ]; then
+		echo "mkinitramfs: copy_file: $type '$src' not found" >&2
+		return 2
+	fi
 
 	if [ -d "${DESTDIR}/${target}" ] || [ "${target%/}" != "$target" ]; then
 		target="${target}/${src##*/}"
