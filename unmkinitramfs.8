@@ -21,14 +21,9 @@ The initramfs image may be a single compressed cpio archive, or the
 concatenation of any number of uncompressed cpio archives optionally
 followed by a compressed cpio archive.
 
-When the initramfs image includes one or more "early initramfs"
-archives, that is uncompressed archives with microcode or other files
-that the kernel uses directly, these are extracted to sub\-directories
-named "\fBearly\fR", "\fBearly2\fR", etc., and the other archives are
-extracted to a sub\-directory named "\fBmain\fR".
-
-In a future version of initramfs\-tools this behaviour may change so
-that all archives are extracted directly into the given directory.
+Earlier versions of this command would in some cases unpack an
+initramfs consisting of multiple archives into multiple subdirectories
+of the given directory.
 
 .SH OPTIONS
 
