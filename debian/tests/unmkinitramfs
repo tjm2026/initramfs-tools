@@ -57,7 +57,7 @@ for n_early in 0 1 2; do
 			continue
 		fi
 
-		for compressor in no_compressor gzip bzip2 xz lzop 'lz4 -l' zstd; do
+		for compressor in no_compressor gzip bzip2 lzma xz lzop 'lz4 -l' zstd; do
 			# If last archive is early, it can't be compressed
 			if [ $n_main -eq 0 ] && [ "$compressor" != no_compressor ]; then
 				continue
