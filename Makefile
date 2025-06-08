@@ -1,7 +1,7 @@
 CFLAGS += -Wall -Wextra -O2
 
-all: unmkinitramfs
+all: copy_file unmkinitramfs
 clean:
-	rm -f unmkinitramfs
+	rm -f copy_file unmkinitramfs
 
 .PHONY: all clean
