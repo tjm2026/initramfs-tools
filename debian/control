@@ -48,6 +48,7 @@ Package: initramfs-tools-bin
 Architecture: any
 Multi-Arch: foreign
 Depends: ${misc:Depends}, ${shlibs:Depends}
+Breaks: initramfs-tools-core (<< 0.148~)
 Replaces: initramfs-tools-core (<< 0.148~)
 Description: generic modular initramfs generator (binary tools)
  This package contains the unmkinitramfs program that can be used to
