@@ -1,4 +1,5 @@
 #!/bin/sh
+set -e
 
 BOOTDIR=/boot
 CONF=/etc/initramfs-tools/update-initramfs.conf
@@ -6,8 +7,6 @@ mode=""
 version=""
 update_initramfs=yes
 backup_initramfs=no
-
-set -e
 
 [ -r ${CONF} ] && . ${CONF}
 
