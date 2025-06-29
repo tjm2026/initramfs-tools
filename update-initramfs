@@ -1,4 +1,5 @@
 #!/bin/sh
+set -eu
 
 BOOTDIR=/boot
 CONF=/etc/initramfs-tools/update-initramfs.conf
@@ -7,11 +8,9 @@ version=""
 update_initramfs=yes
 backup_initramfs=no
 
-set -e
-
 [ -r ${CONF} ] && . ${CONF}
 
-if [ -n "$DPKG_MAINTSCRIPT_PACKAGE" ] && [ $# = 1 ] && [ "$1" = -u ]; then
+if [ -n "${DPKG_MAINTSCRIPT_PACKAGE-}" ] && [ $# = 1 ] && [ "$1" = -u ]; then
 	if dpkg-trigger --no-await update-initramfs; then
 		echo "update-initramfs: deferring update (trigger activated)"
 		exit 0
