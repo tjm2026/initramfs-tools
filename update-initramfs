@@ -1,6 +1,13 @@
 #!/bin/sh
 set -eu
 
+# Copyright (C) 2005 - 2011 maximilian attems <maks@debian.org>
+#               2005 Jeff Bailey <jbailey@ubuntu.com>
+#               2009 - 2024 Ben Hutchings <benh@debian.org>
+#               2010 Michael Prokop <mika@debian.org>
+#               2018 - 2025 Benjamin Drung <bdrung@debian.org>
+# SPDX-License-Identifier: GPL-2.0-or-later
+
 BOOTDIR=/boot
 CONF=/etc/initramfs-tools/update-initramfs.conf
 mode=""
