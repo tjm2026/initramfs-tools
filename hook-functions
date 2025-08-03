@@ -909,7 +909,7 @@ hidden_dep_add_modules()
 				echo deflate zlib lzo
 				;;
 			btrfs)
-				echo crc32c
+				echo crc32c xxhash64 sha256 blake2b-256
 				;;
 			f2fs)
 				echo crc32
