@@ -28,15 +28,18 @@ usage()
 {
 	cat << EOF
 
-Usage: update-initramfs {-c|-d|-u} [-k version] [-v] [-b directory]
+Usage: update-initramfs {-c|-d|-u} [-k version] [-v] [-b directory] [-s timestamp]
 
 Options:
- -k version	Specify kernel version or 'all'
- -c		Create a new initramfs
- -u		Update an existing initramfs
- -d		Remove an existing initramfs
- -b directory	Set alternate boot directory
- -v		Be verbose
+ -k version		Specify kernel version or 'all'
+ -c			Create a new initramfs
+ -u			Update an existing initramfs
+ -d			Remove an existing initramfs
+ -b directory		Set alternate boot directory
+ -s timestamp		Update an initramfs not newer than the specified Unix timestamp
+ -v			Be verbose
+ -h, --help		Display this help
+ -V, --version		Display version
 
 See update-initramfs(8) for further details.
 
@@ -314,7 +317,7 @@ verbose=0
 
 ##
 
-OPTIONS=$(getopt -o "k:cudvtb:s:h?" --long help,version -n "$0" -- "$@") || usage_error
+OPTIONS=$(getopt -o "k:cudVvtb:s:h?" --long help,version -n "$0" -- "$@") || usage_error
 
 eval set -- "$OPTIONS"
 
@@ -366,7 +369,7 @@ while true; do
 		usage
 		exit 0
 		;;
-	--version)
+	-V|--version)
 		mkinitramfs --version
 		exit 0
 		;;
