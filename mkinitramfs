@@ -284,7 +284,7 @@ __TMPUNCOMPRESSEDFILES=
 __TMPCPIOGZ=
 __TMPEARLYCPIO=
 __MODULES_TO_ADD=
-# shellcheck disable=SC2317
+# shellcheck disable=SC2317,SC2329
 clean_on_exit() {
 	if [ "${keep}" = "y" ]; then
 		echo "Working files in ${DESTDIR:-<not yet created>}," \

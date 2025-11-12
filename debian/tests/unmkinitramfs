@@ -41,6 +41,7 @@ for in_type in early main; do
 done
 
 # Dummy compressor; wrapper for cat that ignores its argument (-c)
+# shellcheck disable=SC2329
 no_compressor() {
 	# shellcheck disable=SC2317
 	cat
