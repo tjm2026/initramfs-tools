@@ -204,6 +204,7 @@ xz)	kconfig_sym=CONFIG_RD_XZ ;;
 lzop)	kconfig_sym=CONFIG_RD_LZO ;;
 lz4)	kconfig_sym=CONFIG_RD_LZ4 ;;
 zstd)	kconfig_sym=CONFIG_RD_ZSTD ;;
+*)	echo "W: Unknown compression ${compress}" >&2 ;;
 esac
 if [ -e "${kconfig}" ]; then
 	while ! grep -q "^$kconfig_sym=y" "${kconfig}"; do
@@ -258,7 +259,6 @@ xz)	compress="xz ${compresslevel} --check=crc32"
 bzip2|lzma|lzop)
 	compress="${compress} ${compresslevel}"
 	;;
-*)	echo "W: Unknown compression command ${compress}" >&2 ;;
 esac
 
 if [ -d "${outfile}" ]; then
