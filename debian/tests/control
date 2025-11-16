@@ -1,14 +1,18 @@
 Tests: copy-file
-Restrictions: needs-root, breaks-testbed, skip-not-installable, superficial, allow-stderr
+Restrictions: allow-stderr,
+              breaks-testbed,
+              needs-root,
+              skip-not-installable,
+              superficial
 Depends: linux-image-generic, zstd, @
 
 Tests: unmkinitramfs
 Restrictions: superficial
-Depends: bzip2, xz-utils, lzop, lz4, zstd, @
+Depends: bzip2, lz4, lzop, xz-utils, zstd, @
 
 Tests: qemu-klibc
 Architecture: amd64 armhf s390x
-Restrictions: needs-root, breaks-testbed
+Restrictions: breaks-testbed, needs-root
 Depends: e2fsprogs,
          genext2fs,
          ipxe-qemu,
@@ -21,7 +25,7 @@ Depends: e2fsprogs,
 
 Tests: qemu-busybox
 Architecture: amd64 armhf s390x
-Restrictions: needs-root, breaks-testbed
+Restrictions: breaks-testbed, needs-root
 Depends: busybox | busybox-initramfs,
          e2fsprogs,
          genext2fs,
@@ -35,7 +39,7 @@ Depends: busybox | busybox-initramfs,
 
 Tests: qemu-ata-only
 Architecture: amd64
-Restrictions: needs-root, breaks-testbed
+Restrictions: breaks-testbed, needs-root
 Depends: e2fsprogs,
          genext2fs,
          klibc-utils,
@@ -46,7 +50,7 @@ Depends: e2fsprogs,
 
 Tests: qemu-virtio-only qemu-separate-usr qemu-panic-shell
 Architecture: amd64 arm64 armhf ppc64el s390x
-Restrictions: needs-root, breaks-testbed
+Restrictions: breaks-testbed, needs-root
 Depends: e2fsprogs,
          genext2fs,
          ipxe-qemu,
@@ -61,7 +65,7 @@ Depends: e2fsprogs,
 
 Tests: qemu-net
 Architecture: amd64 arm64 armhf ppc64el s390x
-Restrictions: needs-root, breaks-testbed
+Restrictions: breaks-testbed, needs-root
 Depends: e2fsprogs,
          genext2fs,
          iproute2,
