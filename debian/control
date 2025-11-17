@@ -27,8 +27,8 @@ Package: initramfs-tools-core
 Architecture: all
 Multi-Arch: foreign
 Recommends: zstd, ${busybox:Recommends}
-Depends: coreutils (>= 8.24),
-         cpio (>= 2.12),
+Depends: 3cpio (>= 0.7) | cpio (>= 2.12),
+         coreutils (>= 8.24),
          dracut-install,
          initramfs-tools-bin (>= ${source:Version}),
          klibc-utils (>= 2.0.4-8~),
@@ -36,7 +36,7 @@ Depends: coreutils (>= 8.24),
          logsave | e2fsprogs (<< 1.45.3-1~),
          udev,
          ${misc:Depends}
-Suggests: 3cpio, bash-completion
+Suggests: bash-completion
 Breaks: miniramfs (<< 1.0.3~)
 Description: generic modular initramfs generator (core tools)
  This package contains the mkinitramfs program that can be used to

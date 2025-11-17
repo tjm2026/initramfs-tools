@@ -1,6 +1,12 @@
 #!/bin/sh
 set -eu
 
+if command -v 3cpio >/dev/null; then
+	cpio_create="3cpio --create"
+else
+	cpio_create="cpio -H newc -o --quiet"
+fi
+
 make_one_archive() {
 	local type="$1"
 	local i="$2"
@@ -28,7 +34,7 @@ make_one_archive() {
 	done
 	(
 		cd "$AUTOPKGTEST_TMP/input/$type$i"
-		find . | cpio -H newc -o --quiet > ../"$type$i.cpio"
+		find . | $cpio_create > ../"$type$i.cpio"
 	)
 }
 
