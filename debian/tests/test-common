@@ -36,6 +36,10 @@ ppc64el)
 	# Slowest execution seen in Ubuntu ppc64el autopkgtest: 230 seconds
 	QEMU_TIMEOUT=600
 	;;
+s390x)
+	# The Ubuntu s390x autopkgtest runs into the 120 seconds timeout.
+	QEMU_TIMEOUT=240
+	;;
 *)
 	QEMU_TIMEOUT=120
 esac
