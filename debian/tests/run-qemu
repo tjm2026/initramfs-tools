@@ -19,7 +19,7 @@ ARCHITECTURE=$(dpkg --print-architecture)
 case "$ARCHITECTURE" in
 arm64)
 	machine="virt,gic-version=max"
-	cpu="max,pauth-impdef=on"
+	cpu="neoverse-n1"
 	efi_code=/usr/share/AAVMF/AAVMF_CODE.fd
 	efi_vars=/usr/share/AAVMF/AAVMF_VARS.fd
 	;;
