@@ -27,8 +27,8 @@ Package: initramfs-tools-core
 Architecture: all
 Multi-Arch: foreign
 Recommends: zstd, ${busybox:Recommends}
-Depends: coreutils (>= 8.24),
-         cpio (>= 2.12),
+Depends: 3cpio (>= 0.7) | cpio (>= 2.12),
+         coreutils (>= 8.24),
          dracut-install,
          initramfs-tools-bin (>= ${source:Version}),
          klibc-utils (>= 2.0.4-8~),

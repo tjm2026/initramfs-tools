@@ -400,6 +400,27 @@ static bool write_trailer(int out_pipe)
 	return true;
 }
 
+static void execute_3cpio(bool do_list, const char *out_dirname, bool verbose, const char *in_filename)
+{
+	const char *argv[7];
+	size_t argc = 0;
+
+	argv[argc++] = "3cpio";
+	if (do_list) {
+		argv[argc++] = "--list";
+	} else {
+		argv[argc++] = "--extract";
+		argv[argc++] = "-C";
+		argv[argc++] = out_dirname;
+	}
+	if (verbose)
+		argv[argc++] = "-v";
+	argv[argc++] = in_filename;
+	argv[argc] = NULL;
+
+	execvp("3cpio", (char **)argv);
+}
+
 static bool spawn_cpio(int optc, const char **optv, struct cpio_proc *proc)
 {
 	const char *argv[10];
@@ -499,7 +520,7 @@ int main(int argc, char **argv)
 	bool verbose = false;
 	const char *in_filename;
 	FILE *in_file;
-	const char *out_dirname;
+	const char *out_dirname = NULL;
 	const char *cpio_optv[3];
 	int cpio_optc;
 	struct cpio_proc cpio_proc = { 0 };
@@ -530,13 +551,18 @@ int main(int argc, char **argv)
 		return 2;
 	}
 
-	/* Set up input file and output directory */
 	in_filename = argv[optind];
+	if (!do_list)
+		out_dirname = argv[optind + 1];
+
+	/* Execute 3cpio which will not return in case of success. */
+	execute_3cpio(do_list, out_dirname, verbose, in_filename);
+
+	/* Set up input file and output directory */
 	in_file = fopen(in_filename, "rb");
 	if (!in_file)
 		err(1, "%s", in_filename);
-	if (!do_list) {
-		out_dirname = argv[optind + 1];
+	if (out_dirname != NULL) {
 		if (!mkdir_allow_exist(out_dirname, 0777))
 			err(1, "%s", out_dirname);
 	}
