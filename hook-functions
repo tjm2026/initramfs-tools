@@ -177,71 +177,7 @@ add_builtin_firmware()
 # * If the target file already existed, 1
 # * On error, >1
 copy_file() {
-	local type src target link_target
-
-	type="${1}"
-	src="${2}"
-	target="${3:-$2}"
-
-	if [ ! -f "${src}" ]; then
-		echo "mkinitramfs: copy_file: $type '$src' not found" >&2
-		return 2
-	fi
-
-	if [ -d "${DESTDIR}/${target}" ] || [ "${target%/}" != "$target" ]; then
-		target="${target}/${src##*/}"
-	fi
-
-	# Canonicalise target to be absolute, so the comparisons below
-	# will work
-	target="$(realpath -ms "/${target}")" || return 2
-
-	# Canonicalise usr-merged directories
-	case "${src}" in
-	/bin/* | /lib* | /sbin/*)
-		[ "$(readlink -f /bin)" = /usr/bin ] && src="/usr${src}"
-		;;
-	esac
-	case "${target}" in
-	/bin/* | /lib* | /sbin/*) target="/usr${target}" ;;
-	esac
-
-	# check if already copied
-	[ -e "${DESTDIR}/${target}" ] && return 1
-
-	mkdir -p "${DESTDIR}/${target%/*}"
-
-	# Check whether source or one of its ancestors is a symlink.
-	# If so, copy the symlink target and make the target a symlink
-	# too.  We don't need to replicate a chain of links completely;
-	# just link directly to the ultimate target.
-	link_target="$(readlink -f "${src}")" || return $(($? + 1))
-	if [ "${link_target}" != "$(realpath -s "$src")" ]; then
-		# Update source for the copy
-		src="${link_target}"
-
-		# Canonicalise usr-merged target directories
-		case "${link_target}" in
-		/bin/* | /lib* | /sbin/*) link_target="/usr${link_target}" ;;
-		esac
-
-		if [ "${link_target}" != "${target}" ]; then
-			[ "${verbose?}" = "y" ] && echo "Adding ${type}-link ${target}"
-
-			# Create a relative link so it always points
-			# to the right place
-			ln -rs "${DESTDIR}/${link_target}" "${DESTDIR}/${target}"
-		fi
-
-		# Copy the link target if it doesn't already exist
-		target="${link_target}"
-		[ -e "${DESTDIR}/${target}" ] && return 0
-		mkdir -p "${DESTDIR}/${target%/*}"
-	fi
-
-	[ "${verbose}" = "y" ] && echo "Adding ${type} ${src}"
-
-	cp -pP "${src}" "${DESTDIR}/${target}" || return $(($? + 1))
+	/usr/lib/initramfs-tools/copy_file "$@"
 }
 
 # Copy an executable or shared library to the initramfs:

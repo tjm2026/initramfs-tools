@@ -1,1 +1,2 @@
+copy_file		usr/lib/initramfs-tools
 unmkinitramfs		usr/bin
